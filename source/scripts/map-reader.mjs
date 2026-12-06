@@ -12,6 +12,11 @@
 
 export class MapFailed extends Error {}
 
+const describe = (e) => {
+  const c = e?.cause;
+  return [e?.name, e?.message, c ? `cause ${[c.name, c.code, c.message].filter(Boolean).join(" ")}` : ""].filter(Boolean).join(": ");
+};
+
 const base = (env) => String(env?.EQUIVALENCE_API ?? "").trim().replace(/\/+$/, "");
 
 function address(env, path) {
@@ -26,7 +31,7 @@ function address(env, path) {
 async function get(url, fetchImpl) {
   let r;
   try { r = await fetchImpl(url, { method: "GET", headers: { accept: "application/json" }, signal: AbortSignal.timeout(30_000) }); }
-  catch (e) { throw new MapFailed(`the equivalence map could not be reached at ${new URL(url).host}: ${e?.cause?.message ?? e?.message ?? e}`); }
+  catch (e) { throw new MapFailed(`the equivalence map could not be reached at ${new URL(url).host}: ${describe(e)}`); }
   if (!r.ok) throw new MapFailed(`the equivalence map at ${new URL(url).host} answered ${r.status}`);
   try { return await r.json(); } catch { throw new MapFailed("the equivalence map answered with something that is not JSON"); }
 }

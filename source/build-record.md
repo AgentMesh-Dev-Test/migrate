@@ -14,3 +14,7 @@ The owner, Jeff Schneider, approved Migrate on 2026-12-05, through the coordinat
 ## 0.1.1 (2026-12-05)
 
 The adapter's input door refused the first proof message ("it needs composition (a JSON file), and the message does not carry it"), because the composition was a required file and the proof names it by address (the test route takes 16 KB). The composition is now optional, and a second optional input, `composition_url` (kind url), carries the address; the script still refuses, in words, a request with neither. Nothing else changed.
+
+## 0.1.2 (2026-12-05)
+
+The first proof of 0.1.1 on dev answered "the composition could not be fetched from raw.githubusercontent.com" with no reason, from the migrate-worker job (Cloud Run, us-south1) although the fleet host and a laptop fetch the same address. A failed fetch now says its name, its code and its cause, so the next answer says why. Nothing else changed.

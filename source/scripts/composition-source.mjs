@@ -18,6 +18,13 @@ import { MAX_BYTES } from "./request.mjs";
 
 export class SourceFailed extends Error {}
 
+/** A failed call, in words: its name and message, and the cause's name, code and message, and the codes of each error an aggregate holds. */
+export function describe(e) {
+  const c = e?.cause;
+  const codes = (c?.errors ?? []).map((x) => x?.code).filter(Boolean);
+  return [e?.name, e?.message, c ? `cause ${[c.name, c.code, c.message].filter(Boolean).join(" ")}` : "", codes.length ? `(${codes.join(", ")})` : ""].filter(Boolean).join(": ").replace(/: cause/, " (cause");
+}
+
 /** The address on a `composition-url:` line, or on a `composition:` line that holds one; "" when none. */
 export function urlOf(text) {
   const m = /^[ \t]*composition(?:[-_ ]url)?[ \t]*:[ \t]*(https?:\/\/\S+)[ \t]*$/im.exec(String(text ?? ""));
@@ -46,7 +53,7 @@ export async function fetchComposition(address, { fetchImpl = fetch, maxBytes = 
     if (why) throw new SourceFailed(`the composition's address is not one Migrate fetches from (${why})`);
     let r;
     try { r = await fetchImpl(at, { method: "GET", redirect: "manual", headers: { accept: "application/json" }, signal: AbortSignal.timeout(30_000) }); }
-    catch (e) { throw new SourceFailed(`the composition could not be fetched from ${new URL(at).host}: ${e?.cause?.message ?? e?.message ?? e}`); }
+    catch (e) { throw new SourceFailed(`the composition could not be fetched from ${new URL(at).host}: ${describe(e)}`); }
     if (r.status >= 300 && r.status < 400) {
       const next = r.headers?.get?.("location");
       if (!next) throw new SourceFailed(`${new URL(at).host} answered ${r.status} with nowhere to go`);
