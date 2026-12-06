@@ -24,18 +24,19 @@
               "scripts/map-reader.mjs",
               "scripts/summary.mjs",
               "scripts/limits.mjs",
-              "scripts/model-caller.mjs"
+              "scripts/model-caller.mjs",
+              "scripts/composition-source.mjs"
             ]
           }
         }
       },
       "descriptor": {
         "path": "agent-descriptor.json",
-        "sha256": "204b04c101bd2d87bbc48ce26ae477bd4dcc962cd6b30ffd3cb4df8e766a564d"
+        "sha256": "e1269cc3204c4cb0fbc2613aeb32a6c0d51231a5de8631f96414a0a4b297a27e"
       },
       "runtime_requirements": {
         "path": "agent-runtime-requirements.json",
-        "sha256": "4c1c302c2d02063234ce81839834b6b558857205ab88dc57f881aa8d2848ce5b"
+        "sha256": "727acbaa92ab418774506e09f6bd4b6eeb88d43cc61c247879a8385d33e2b3f3"
       },
       "built": true,
       "draft": true

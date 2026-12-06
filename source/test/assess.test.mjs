@@ -146,3 +146,35 @@ test("nothing is changed: the assessment names no write, and the run makes only 
   await run({ text: `destinations: google-adk\n${JSON.stringify(designComposition())}`, env: { EQUIVALENCE_API: "https://c" }, fetchImpl: f });
   assert.deepEqual([...new Set(calls)], ["GET"]);
 });
+
+import { fetchComposition, publicAddress, SourceFailed, urlOf } from "../scripts/composition-source.mjs";
+
+test("a composition named by its address: only a public https address is fetched, redirects are held to the same, and a large file is refused", async () => {
+  assert.equal(urlOf("destinations: a\ncomposition-url: https://raw.example.com/x.json"), "https://raw.example.com/x.json");
+  assert.equal(urlOf("composition: not an address"), "");
+  for (const bad of ["http://example.com/x", "https://localhost/x", "https://127.0.0.1/x", "https://[::1]/x", "https://metadata.google.internal/x", "https://intranet/x", "https://a.example.com:8443/x", "https://u:p@example.com/x", "file:///etc/passwd", "nonsense"]) {
+    assert.notEqual(publicAddress(bad), "", bad);
+  }
+  assert.equal(publicAddress("https://raw.githubusercontent.com/o/r/main/c.json"), "");
+  const body = JSON.stringify(comp([part("a", "tool", "x")]));
+  const ok = async () => ({ status: 200, ok: true, headers: new Headers(), arrayBuffer: async () => Buffer.from(body) });
+  assert.equal(await fetchComposition("https://raw.example.com/c.json", { fetchImpl: ok }), body);
+  const toInternal = async () => ({ status: 302, ok: false, headers: new Headers({ location: "https://169.254.169.254/computeMetadata" }) });
+  await assert.rejects(() => fetchComposition("https://raw.example.com/c.json", { fetchImpl: toInternal }), (e) => e instanceof SourceFailed && /numbers/.test(e.message));
+  const loop = async () => ({ status: 302, ok: false, headers: new Headers({ location: "https://raw.example.com/again" }) });
+  await assert.rejects(() => fetchComposition("https://raw.example.com/c.json", { fetchImpl: loop }), /more than three times/);
+  const big = async () => ({ status: 200, ok: true, headers: new Headers({ "content-length": "9999999" }), arrayBuffer: async () => Buffer.alloc(1) });
+  await assert.rejects(() => fetchComposition("https://raw.example.com/c.json", { fetchImpl: big, maxBytes: 1000 }), /reads at most/);
+  // a run: the composition is fetched once, the map once, both by GET
+  const calls = [];
+  const f = async (url, init) => {
+    calls.push(`${init?.method} ${new URL(String(url)).host}`);
+    return String(url).includes("/equivalence/") ? fakeFetch(smallMap())(url) : ok();
+  };
+  const out = await run({ text: `destinations: dst\ncomposition-url: https://raw.example.com/c.json`, env: { EQUIVALENCE_API: "https://catalog.example" }, fetchImpl: f });
+  assert.equal(out.code, 0);
+  assert.equal(out.assessment.composition.bound, 1);
+  assert.deepEqual(calls, ["GET raw.example.com", "GET catalog.example"]);
+  const refused = await run({ text: `destinations: dst\ncomposition-url: https://localhost/c.json`, env: { EQUIVALENCE_API: "https://catalog.example" }, fetchImpl: f });
+  assert.match(refused.reply, /not one Migrate fetches from/);
+});

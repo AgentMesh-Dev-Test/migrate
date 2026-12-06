@@ -24,7 +24,8 @@
               "scripts/map-reader.mjs",
               "scripts/summary.mjs",
               "scripts/limits.mjs",
-              "scripts/model-caller.mjs"
+              "scripts/model-caller.mjs",
+              "scripts/composition-source.mjs"
             ]
           }
         }

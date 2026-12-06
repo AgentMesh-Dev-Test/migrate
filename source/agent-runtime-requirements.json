@@ -19,6 +19,10 @@
       ]
     },
     {
+      "name": "composition-source",
+      "kind": "service"
+    },
+    {
       "name": "text-reasoning",
       "kind": "model",
       "protocols": [

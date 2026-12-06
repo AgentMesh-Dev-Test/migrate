@@ -24,6 +24,7 @@ import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } fr
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { readRequest } from "./request.mjs";
+import { fetchComposition, SourceFailed, urlOf } from "./composition-source.mjs";
 import { MapFailed, readMap, readPlatforms } from "./map-reader.mjs";
 import { assess, boundPlatforms, markdownOf } from "./assess.mjs";
 import { summarize } from "./summary.mjs";
@@ -36,7 +37,18 @@ export const STEP = "migrate-assess";
 
 /** One assessment: { code, reply, assessment?, markdown?, summaryUsage? }. */
 export async function run({ text, files = [], env = process.env, fetchImpl = fetch, ask = null, read, now = () => new Date(), onStatus = () => {} }) {
-  const req = readRequest(text, files, read);
+  let req = readRequest(text, files, read);
+  // A composition named by its address, when none came attached or in the message.
+  const address = !req.ok && !req.composition ? urlOf(text) : "";
+  if (address && !files.length) {
+    try {
+      const body = await fetchComposition(address, { fetchImpl });
+      req = readRequest(text, [{ path: "composition-url", media_type: "application/json" }], () => body);
+    } catch (e) {
+      if (e instanceof SourceFailed) return { code: 0, reply: `Migrate could not read the composition: ${e.message}, so nothing was assessed.` };
+      throw e;
+    }
+  }
   if (!req.ok) return { code: 0, reply: req.refusal };
   try {
     onStatus("Step 1 of 3: reading the equivalence map");
@@ -102,7 +114,7 @@ if (ranDirectly) {
     const files = flags.file.map((f) => { const at = f.lastIndexOf("::"); return at > 0 ? { path: f.slice(0, at), media_type: f.slice(at + 2) } : { path: f, media_type: "application/octet-stream" }; });
     const recordsDir = flags.records ?? process.env.RECORDS ?? null;
     const asks = readRequest(text, files);
-    const gate = recordsDir && asks.ok ? admit({ recordsDir: resolve(recordsDir), asker: askerOf(jobDir) }) : { ok: true };
+    const gate = recordsDir && (asks.ok || urlOf(text)) ? admit({ recordsDir: resolve(recordsDir), asker: askerOf(jobDir) }) : { ok: true };
     if (!gate.ok) {
       process.stdout.write(`${JSON.stringify({ reply: gate.refusal })}\n`);
     } else {

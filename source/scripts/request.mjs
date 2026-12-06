@@ -93,7 +93,7 @@ export function readRequest(message, files = [], read = (p) => readFileSync(p, "
     }
   }
   if (!found) {
-    return { ok: false, refusal: `Migrate needs the agent's composition (the composition.json an Inspect report comes with, attached, or its JSON in the message) and the platforms to assess a move to, on a destinations: line, and it has no composition it can read${tried.length ? ` (${tried.join("; ")})` : ""}, so nothing was assessed.` };
+    return { ok: false, refusal: `Migrate needs the agent's composition (the composition.json an Inspect report comes with: attached, or its JSON in the message, or its https address on a composition-url: line) and the platforms to assess a move to, on a destinations: line, and it has no composition it can read${tried.length ? ` (${tried.join("; ")})` : ""}, so nothing was assessed.` };
   }
   if (!destinations.length) return { ok: false, refusal: "Migrate needs the platforms to assess a move to, on a destinations: line (for example: destinations: claude-managed-agents, google-adk), and the message names none, so nothing was assessed.", composition: found.value };
   if (destinations.length > MAX_DESTINATIONS) return { ok: false, refusal: `Migrate assesses at most ${MAX_DESTINATIONS} destinations at a time, and the message names ${destinations.length}, so nothing was assessed.` };

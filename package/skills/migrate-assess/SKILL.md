@@ -13,7 +13,7 @@ Before an agent is moved from the platform it is bound to, or when you want to k
 
 ## What this needs
 
-- composition (application/json, required: the agent's composition.json, attached or in the message)
+- composition (application/json, required: the agent's composition.json, attached, in the message, or at a composition-url: address)
 - destinations (text, required: the platforms to assess a move to, on a destinations: line)
 
 ## What a good result looks like
@@ -31,7 +31,7 @@ When the composition has no bound parts, every part moves as it is and the asses
 
 ## How to do it
 
-Attach the composition.json, or put its JSON in the message, and name the destinations on a destinations: line. The script reads the equivalence map from the catalog with one GET, finds each bound part's platform feature by its harness and native name, looks up its equivalences to each destination, checks each one's conditions against the composition, picks the best answer in the order native, standard, add-on, none, counts every part once, asks the model for a short summary of each destination, and writes assessment.json and assessment.md. It changes nothing.
+Attach the composition.json, or put its JSON in the message, or give its https address on a composition-url: line, and name the destinations on a destinations: line. The script reads the equivalence map from the catalog with one GET, finds each bound part's platform feature by its harness and native name, looks up its equivalences to each destination, checks each one's conditions against the composition, picks the best answer in the order native, standard, add-on, none, counts every part once, asks the model for a short summary of each destination, and writes assessment.json and assessment.md. It changes nothing.
 
 ## Scripts
 
