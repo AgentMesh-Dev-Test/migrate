@@ -35,14 +35,46 @@ export function groupsOf(destination) {
   return [...groups.values()].sort((a, b) => STATUSES.indexOf(b.status) - STATUSES.indexOf(a.status) || b.parts - a.parts);
 }
 
-/** The numbers a summary may say: the counts, and each group's size. */
+/** The numbers a summary may say: the counts, each group's size, the parts in all, and any sum of the counts (a model may add them up). */
 export function allowedNumbers(destination, total = null) {
+  const counts = Object.values(destination.counts).filter((n) => Number.isInteger(n) && n > 0);
   const n = new Set(Object.values(destination.counts).map(String));
   for (const g of groupsOf(destination)) n.add(String(g.parts));
   n.add(String(destination.parts.length));
   if (total !== null) n.add(String(total));
+  // Every sum of some of the counts: at most 2^8 of them.
+  let sums = [0];
+  for (const c of counts) sums = [...sums, ...sums.map((x) => x + c)];
+  for (const x of sums) if (x > 0) n.add(String(x));
   return n;
 }
+
+/**
+ * The names a summary may call a destination by: its id, the aliases the map
+ * gives it, its full name, the name without a parenthesis ("Agent Development
+ * Kit"), what is inside the parenthesis ("ADK"), and the name without its
+ * first word when two or more words are left ("Managed Agents"). All from the
+ * map's own platform entry.
+ */
+export function namesOf(platform) {
+  const out = new Set();
+  const add = (x) => { const t = plain(x).toLowerCase(); if (t.length >= 3) out.add(t); };
+  add(platform.id);
+  for (const a of platform.aliases ?? []) add(a);
+  const name = plain(platform.name);
+  add(name);
+  const paren = /\(([^)]+)\)/.exec(name);
+  const bare = plain(name.replace(/\([^)]*\)/g, ""));
+  add(bare);
+  if (paren) add(paren[1]);
+  const words = bare.split(" ");
+  if (words.length >= 3) add(words.slice(1).join(" "));
+  return [...out];
+}
+
+const escapeRx = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+/** Whether a text names the destination by any of its names. */
+export const namesDestination = (text, platform) => namesOf(platform).some((n) => new RegExp(`(?:^|[^a-z0-9])${escapeRx(n)}(?:$|[^a-z0-9])`, "i").test(text));
 
 export function promptFor(destination, composition) {
   const k = destination.counts;
@@ -67,7 +99,7 @@ export function checkSummary(text, destination, total = null) {
   if (/^\s*(?:[-*#>]|\d+\.)\s/m.test(String(text)) || /```/.test(String(text))) return "it has a list, a heading or code";
   const allowed = allowedNumbers(destination, total);
   for (const m of t.matchAll(/\d[\d,]*/g)) if (!allowed.has(m[0].replace(/,/g, ""))) return `it says ${m[0]}, which is not a count it was given`;
-  if (!t.toLowerCase().includes(destination.platform.name.toLowerCase().split(/\s+/)[0])) return "it does not name the destination";
+  if (!namesDestination(t, destination.platform)) return "it does not name the destination";
   return "";
 }
 
@@ -103,7 +135,11 @@ export async function summarize(assessment, { ask, canCall = true }) {
       usage.tokens_out += out.tokens_out ?? 0;
       usage.model = out.answered_by ?? out.model ?? usage.model;
       const why = checkSummary(out.text, d, assessment.composition.parts);
-      if (why) fallback(`the model's summary did not check (${why})`);
+      if (why) {
+        fallback(`the model's summary did not check (${why})`);
+        // What the model wrote stays beside the reason, whole; the summary stays the rule-written one.
+        d.summary_rejected = { text: String(out.text ?? ""), reason: why, model: out.answered_by ?? out.model ?? null };
+      }
       else { d.summary = plain(out.text); d.summary_by = `model: ${out.answered_by ?? out.model}`; }
     } catch (e) {
       fallback(`the model could not be used (${String(e?.message ?? e).slice(0, 200)})`); // cut-ok: a reason in words, stated as one

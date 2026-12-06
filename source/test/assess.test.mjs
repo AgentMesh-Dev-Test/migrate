@@ -183,3 +183,42 @@ test("a composition named by its address: only a public https address is fetched
   const refused = await run({ text: `destinations: dst\ncomposition_url: https://localhost/c.json`, env: { EQUIVALENCE_API: "https://catalog.example" }, fetchImpl: f });
   assert.match(refused.reply, /not one Migrate fetches from/);
 });
+
+import { allowedNumbers, namesDestination, namesOf } from "../scripts/summary.mjs";
+
+test("0.1.4 (a): a summary may name the destination by a short name or an alias from the map", () => {
+  const cma = { id: "claude-managed-agents", name: "Claude Managed Agents", aliases: ["managed-agents"] };
+  const adk = { id: "google-adk", name: "Agent Development Kit (ADK)", aliases: ["adk"] };
+  assert.ok(namesOf(cma).includes("managed agents"));
+  assert.ok(namesOf(adk).includes("adk") && namesOf(adk).includes("agent development kit"));
+  assert.equal(namesDestination("Most of it moves to Managed Agents as it is.", cma), true);
+  assert.equal(namesDestination("Moving to ADK takes work.", adk), true);
+  assert.equal(namesDestination("Moving to the Agent Development Kit takes work.", adk), true);
+  assert.equal(namesDestination("Most of it moves as it is.", cma), false);
+  assert.equal(namesDestination("Moving to Madkins takes work.", adk), false, "a name inside another word is not the name");
+  assert.equal(namesDestination("Moves to Claude Code.", { id: "claude-code", name: "Claude Code", aliases: [] }), true);
+});
+
+test("0.1.4 (c): numbers that are sums of the counts are allowed, and any other number is still refused", () => {
+  const a = design();
+  const d = a.destinations[0]; // 848 as is, 38 close, 1 not known, 1 not in the map
+  const ok = allowedNumbers(d, a.composition.parts);
+  for (const n of ["848", "38", "886", "887", "888", "40", "39", "898"]) assert.ok(ok.has(n), n);
+  assert.equal(ok.has("50"), false);
+  assert.equal(checkSummary("Most of the agent moves to Managed Agents as it is: 886 of 898 parts.", { ...d, platform: { ...d.platform, aliases: ["managed-agents"] } }, a.composition.parts), "");
+  assert.match(checkSummary("About 50 parts need work on Claude Managed Agents.", d, a.composition.parts), /50/);
+});
+
+test("0.1.4 (b): a rejected summary is kept whole beside its reason, and the summary stays the rule-written one", async () => {
+  const a = design();
+  await summarize(a, { ask: async () => ({ text: "About 77 parts need work on Claude Managed Agents.", answered_by: "m1", tokens_in: 1, tokens_out: 1 }), canCall: true });
+  for (const d of a.destinations) {
+    assert.deepEqual(d.summary_rejected, { text: "About 77 parts need work on Claude Managed Agents.", reason: "it says 77, which is not a count it was given", model: "m1" });
+    assert.match(d.summary_by, /^rule: the model's summary did not check/);
+    assert.equal(d.summary, ruleSummary(d, a.composition));
+  }
+  const fine = design();
+  await summarize(fine, { ask: async () => ({ text: "Nearly all of it moves to Managed Agents and ADK as it is.", answered_by: "m1" }), canCall: true });
+  assert.equal(fine.destinations[0].summary_rejected, undefined);
+  assert.equal(fine.destinations[0].summary_by, "model: m1");
+});

@@ -22,3 +22,13 @@ The first proof of 0.1.1 on dev answered "the composition could not be fetched f
 ## 0.1.3 (2026-12-05)
 
 The 0.1.2 proof on dev read the map and wrote the assessment, but its summaries were the rule-written ones: the model (claude-sonnet-5-5 through the host's bridge) answered 400 to the request, which asked for no thinking (`effort: "off"`), and `summary_by` said so. Migrate now asks as Inspect does, with an output budget only. This was not run on dev again: the proof's two runs were used (the first could not fetch the composition, the second is the one above).
+
+## 0.1.4 (2026-12-06)
+
+From the 0.1.3 proof run on dev (the model was reached, two calls, and Migrate's own check threw both summaries out, the first for not naming "Claude Managed Agents", the second for saying "50"), and the owner's yes:
+
+- **(a) Names.** A summary may name its destination by the platform's id, its aliases from the map (the catalog's `aliases`, now carried in each destination's `platform`), its full name, its name without a parenthesis, what is inside the parenthesis ("ADK") and its name without the first word when two words are left ("Managed Agents"). summary.mjs namesOf.
+- **(b) Rejected text kept.** A rejected summary is kept whole as `summary_rejected: { text, reason, model }` beside the rule-written `summary`; `summary_by` still says "rule: the model's summary did not check (...)".
+- **(c) Numbers.** Allowed numbers are the counts, the group sizes, the parts in all, and every sum of some of the counts; any other number is still refused.
+- **Built without the ADLC** (the owner's standing instruction: nothing from the ADLC plugin, no packer, none of its checks or hooks): `package/` is written by `node tools/make-package.mjs` (a file layout: plugin.json with the descriptor's and the requirements' sha256, the notes under net.agentdoc.package, the skill and its scripts) and checked by `node tools/check-package.mjs` (plugin.json against the Agent Plugins 1.0.0 schema, tools/plugin.schema.json; the descriptor and requirements shas and versions; every script and import present and equal to source/; every file the previous package had is still there and the version is higher; no hidden character). Its output for 0.1.4 differs from 0.1.3's package only in the version, the shas and the three changed scripts.
+- Tests: 28 (`node --test source/test/*.test.mjs`).

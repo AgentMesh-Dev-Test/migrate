@@ -31,7 +31,7 @@ import { summarize } from "./summary.mjs";
 import { admit, askerOf } from "./limits.mjs";
 import { callerFor, cannotCall } from "./model-caller.mjs";
 
-export const VERSION = "0.1.3";
+export const VERSION = "0.1.4";
 /** The step every piece comes from: the offering's own id. */
 export const STEP = "migrate-assess";
 

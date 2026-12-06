@@ -55,7 +55,7 @@ export function assess({ composition, map, destinations, compositionSha256, now 
       else counts[e.status] += 1;
     }
     return {
-      platform: { id: platform.id, name: platform.name, provider: platform.provider, kind: platform.kind, docs_url: platform.docs_url ?? null, checked_on: platform.checked_on ?? null },
+      platform: { id: platform.id, name: platform.name, aliases: platform.aliases ?? [], provider: platform.provider, kind: platform.kind, docs_url: platform.docs_url ?? null, checked_on: platform.checked_on ?? null },
       counts,
       parts: entries,
     };
