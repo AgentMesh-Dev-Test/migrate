@@ -150,7 +150,7 @@ test("nothing is changed: the assessment names no write, and the run makes only 
 import { fetchComposition, publicAddress, SourceFailed, urlOf } from "../scripts/composition-source.mjs";
 
 test("a composition named by its address: only a public https address is fetched, redirects are held to the same, and a large file is refused", async () => {
-  assert.equal(urlOf("destinations: a\ncomposition-url: https://raw.example.com/x.json"), "https://raw.example.com/x.json");
+  assert.equal(urlOf("destinations: a\ncomposition_url: https://raw.example.com/x.json"), "https://raw.example.com/x.json");
   assert.equal(urlOf("composition: not an address"), "");
   for (const bad of ["http://example.com/x", "https://localhost/x", "https://127.0.0.1/x", "https://[::1]/x", "https://metadata.google.internal/x", "https://intranet/x", "https://a.example.com:8443/x", "https://u:p@example.com/x", "file:///etc/passwd", "nonsense"]) {
     assert.notEqual(publicAddress(bad), "", bad);
@@ -171,10 +171,10 @@ test("a composition named by its address: only a public https address is fetched
     calls.push(`${init?.method} ${new URL(String(url)).host}`);
     return String(url).includes("/equivalence/") ? fakeFetch(smallMap())(url) : ok();
   };
-  const out = await run({ text: `destinations: dst\ncomposition-url: https://raw.example.com/c.json`, env: { EQUIVALENCE_API: "https://catalog.example" }, fetchImpl: f });
+  const out = await run({ text: `destinations: dst\ncomposition_url: https://raw.example.com/c.json`, env: { EQUIVALENCE_API: "https://catalog.example" }, fetchImpl: f });
   assert.equal(out.code, 0);
   assert.equal(out.assessment.composition.bound, 1);
   assert.deepEqual(calls, ["GET raw.example.com", "GET catalog.example"]);
-  const refused = await run({ text: `destinations: dst\ncomposition-url: https://localhost/c.json`, env: { EQUIVALENCE_API: "https://catalog.example" }, fetchImpl: f });
+  const refused = await run({ text: `destinations: dst\ncomposition_url: https://localhost/c.json`, env: { EQUIVALENCE_API: "https://catalog.example" }, fetchImpl: f });
   assert.match(refused.reply, /not one Migrate fetches from/);
 });

@@ -1,6 +1,6 @@
 {
   "format": "agent-descriptor-v1",
-  "agent_version": "0.1.0",
+  "agent_version": "0.1.1",
   "name": "Migrate",
   "summary": "Reads an agent's composition and says what each part bound to its platform would become on the platforms you name, from AgentMesh's equivalence map.",
   "does": "Migrate reads an agent's composition (the composition.json an Inspect report comes with, written to the Agent Composition standard) and, for each platform you name, says what each part of the agent that is bound to a harness would become there, from AgentMesh's equivalence map: whether it moves as it is, and where it does not, how close the answer is, what is the same, what differs, what closing the gap takes, the conditions it checked against the composition and the add-ons that could fill it. Every answer carries its source, the date it was checked and how sure it is. Parts the map does not know, and answers the map's docs do not settle, are listed as such, never as gaps. Rules read the map; a model writes only a short plain summary of each destination, from the counts and the map's own words. It changes nothing and converts nothing.",
@@ -13,9 +13,16 @@
         {
           "name": "composition",
           "kind": "application/json",
-          "required": true,
+          "required": false,
           "given_by": "either",
-          "about": "The agent's Agent Composition, the composition.json an Inspect report comes with: attached, or its JSON in the message, or, for one too large to send, its https address on a composition-url: line."
+          "about": "The agent's Agent Composition, the composition.json an Inspect report comes with, attached or its JSON in the message. Give this or composition_url."
+        },
+        {
+          "name": "composition_url",
+          "kind": "url",
+          "required": false,
+          "given_by": "either",
+          "about": "For a composition too large to send: the web address of its composition.json, on a public host over https. Give this or the composition itself."
         },
         {
           "name": "destinations",

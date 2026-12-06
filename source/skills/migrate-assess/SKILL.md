@@ -13,7 +13,8 @@ Before an agent is moved from the platform it is bound to, or when you want to k
 
 ## What this needs
 
-- composition (application/json, required: the agent's composition.json, attached, in the message, or at a composition-url: address)
+- composition (application/json, optional: the agent's composition.json, attached or in the message)
+- composition_url (url, optional: the https address of a composition.json too large to send; give this or the composition)
 - destinations (text, required: the platforms to assess a move to, on a destinations: line)
 
 ## What a good result looks like

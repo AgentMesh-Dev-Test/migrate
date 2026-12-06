@@ -10,3 +10,7 @@ The owner, Jeff Schneider, approved Migrate on 2026-12-05, through the coordinat
 - **The map:** one GET of the catalog's /equivalence/map.json at EQUIVALENCE_API (bound in AgentMesh's env/dev.json and on the dev fleet host's /opt/fleet/env/dev.json). Prod has no binding.
 - **Tests:** `node --test test/*.test.mjs`. lookup.test.mjs (the lookup and the condition check against a fixture map; a bound part with no match; a part with no platform feature, listed as not in the map; unknown as not known; add-ons; standard) and assess.test.mjs (the Design agent's composition, test/fixtures/design-agent.composition.json, against a map of Claude Managed Agents and Google ADK made from the research seed of 2026-12-05, test/fixtures/map.seed-2026-12-05.json; the summary's checks; the request; whole runs with a fake map).
 - **Packed** with the Common Agent packer (@common-agent/package 0.2.0) from source/ into package/.
+
+## 0.1.1 (2026-12-05)
+
+The adapter's input door refused the first proof message ("it needs composition (a JSON file), and the message does not carry it"), because the composition was a required file and the proof names it by address (the test route takes 16 KB). The composition is now optional, and a second optional input, `composition_url` (kind url), carries the address; the script still refuses, in words, a request with neither. Nothing else changed.
