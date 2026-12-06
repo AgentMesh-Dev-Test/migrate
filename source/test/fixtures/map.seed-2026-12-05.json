@@ -1,0 +1,3295 @@
+{
+ "from": [
+  "deep-agents",
+  "langsmith-agent-server"
+ ],
+ "to": [
+  "claude-managed-agents",
+  "google-adk"
+ ],
+ "unknown": [],
+ "platforms": [
+  {
+   "id": "claude-managed-agents",
+   "provider": "Anthropic",
+   "name": "Claude Managed Agents",
+   "kind": "managed-runtime",
+   "version": "beta, header managed-agents-2026-04-01, docs read 2026-12-05",
+   "docs_url": "https://platform.claude.com/docs/en/managed-agents/overview",
+   "aliases": [
+    "managed-agents"
+   ],
+   "checked_on": "2026-12-05"
+  },
+  {
+   "id": "deep-agents",
+   "provider": "LangChain",
+   "name": "Deep Agents (deepagents SDK, LangGraph)",
+   "kind": "harness",
+   "version": "deepagents >= 0.7 features noted; docs read 2026-12-05",
+   "docs_url": "https://docs.langchain.com/oss/python/deepagents/overview",
+   "aliases": [
+    "deepagents",
+    "langchain-deepagents"
+   ],
+   "checked_on": "2026-12-05"
+  },
+  {
+   "id": "google-adk",
+   "provider": "Google",
+   "name": "Agent Development Kit (ADK)",
+   "kind": "framework",
+   "version": "Python 1.25.0+, TypeScript 0.6.1, Go 1.2.0, Kotlin 0.1.0 (skills page), docs read 2026-12-05",
+   "docs_url": "https://adk.dev/",
+   "aliases": [
+    "adk"
+   ],
+   "checked_on": "2026-12-05"
+  },
+  {
+   "id": "langsmith-agent-server",
+   "provider": "LangChain",
+   "name": "LangSmith Deployment (Agent Server)",
+   "kind": "managed-runtime",
+   "version": "docs read 2026-12-05",
+   "docs_url": "https://docs.langchain.com/langsmith/deployment",
+   "aliases": [
+    "langsmith",
+    "langgraph-platform"
+   ],
+   "checked_on": "2026-12-05"
+  }
+ ],
+ "platform_features": [
+  {
+   "platform_id": "claude-managed-agents",
+   "feature_id": "a2a",
+   "feature_name": "A2A support",
+   "composition_part": "agent",
+   "dimensions": [
+    {
+     "key": "serve",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Can expose the agent over A2A."
+    },
+    {
+     "key": "call",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Can call remote A2A agents."
+    }
+   ],
+   "native_name": null,
+   "aliases": [],
+   "support": "unknown",
+   "dimension_values": {
+    "call": "unknown",
+    "serve": "unknown"
+   },
+   "notes": "Not mentioned in pages read.",
+   "source": "https://platform.claude.com/docs/en/managed-agents/overview",
+   "checked_on": "2026-12-05",
+   "confidence": "docs"
+  },
+  {
+   "platform_id": "claude-managed-agents",
+   "feature_id": "model_choice",
+   "feature_name": "Model choice per role",
+   "composition_part": "agent",
+   "dimensions": [
+    {
+     "key": "per_role_model",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "A different model per role or helper."
+    },
+    {
+     "key": "multi_provider",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Models from more than one provider."
+    }
+   ],
+   "native_name": "model on each agent; session override",
+   "aliases": [],
+   "support": "full",
+   "dimension_values": {
+    "multi_provider": "no",
+    "per_role_model": "yes"
+   },
+   "notes": "Each agent definition has its own model, effort, speed and inference geo; a session can override. An advisor model can be consulted mid-turn. Claude models only.",
+   "source": "https://platform.claude.com/docs/en/managed-agents/agent-setup",
+   "checked_on": "2026-12-05",
+   "confidence": "docs"
+  },
+  {
+   "platform_id": "claude-managed-agents",
+   "feature_id": "tracing_evaluation",
+   "feature_name": "Tracing and evaluation",
+   "composition_part": "agent",
+   "dimensions": [
+    {
+     "key": "tracing",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Built-in tracing."
+    },
+    {
+     "key": "otel_export",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Exports OpenTelemetry."
+    },
+    {
+     "key": "built_in_eval",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Built-in evaluation."
+    }
+   ],
+   "native_name": "Session event stream, usage inspection, outcomes",
+   "aliases": [],
+   "support": "partial",
+   "dimension_values": {
+    "tracing": "yes",
+    "otel_export": "unknown",
+    "built_in_eval": "partial"
+   },
+   "notes": "Full event history kept server-side; usage tracking page exists. \"Define outcomes\" is a grading feature (guide not read in detail). OTel export not found.",
+   "source": "https://platform.claude.com/docs/en/managed-agents/overview",
+   "checked_on": "2026-12-05",
+   "confidence": "docs"
+  },
+  {
+   "platform_id": "claude-managed-agents",
+   "feature_id": "memory",
+   "feature_name": "Memory",
+   "composition_part": "file",
+   "dimensions": [
+    {
+     "key": "scope_conversation",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Memory kept for one conversation or thread."
+    },
+    {
+     "key": "scope_person",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Memory kept per person."
+    },
+    {
+     "key": "scope_agent",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Memory shared by everyone who uses one agent."
+    },
+    {
+     "key": "scope_team",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Memory shared by a team."
+    },
+    {
+     "key": "scope_org",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Memory shared by an organization."
+    },
+    {
+     "key": "duration",
+     "graded": false,
+     "values": "free text",
+     "description": "How long memory lasts (free text, not graded)."
+    },
+    {
+     "key": "readers",
+     "graded": false,
+     "values": "free text",
+     "description": "Who can read memory (free text, not graded)."
+    },
+    {
+     "key": "retrieval",
+     "graded": false,
+     "values": "free text",
+     "description": "How memory is brought back (free text, not graded)."
+    },
+    {
+     "key": "limits",
+     "graded": false,
+     "values": "free text",
+     "description": "Size and count limits (free text, not graded)."
+    }
+   ],
+   "native_name": "Memory stores",
+   "aliases": [],
+   "support": "full",
+   "dimension_values": {
+    "limits": "100 kB per memory; 10,000 memories per store; 8 stores per session; attach only at session creation",
+    "readers": "agent (mounted read_write or read_only) and API users with workspace access",
+    "duration": "until deleted; memory versions kept 30 days",
+    "retrieval": "mounted as files under /mnt/memory/; agent uses file tools; list by path_prefix",
+    "scope_org": "yes",
+    "scope_team": "yes",
+    "scope_agent": "yes",
+    "scope_person": "yes",
+    "scope_conversation": "no"
+   },
+   "notes": "Workspace-scoped stores. Scope is whatever you make a store for (one per user, one shared reference store, and so on). Self-hosted sandboxes sync a local copy. Beta, own header agent-memory-2026-07-22.",
+   "source": "https://platform.claude.com/docs/en/managed-agents/memory",
+   "checked_on": "2026-12-05",
+   "confidence": "docs"
+  },
+  {
+   "platform_id": "claude-managed-agents",
+   "feature_id": "helpers",
+   "feature_name": "Sub-agents / helpers",
+   "composition_part": "helper",
+   "dimensions": [
+    {
+     "key": "background",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Can run while the parent continues. yes/no/unknown."
+    },
+    {
+     "key": "blocking",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Parent waits for the result. yes/no/unknown."
+    },
+    {
+     "key": "own_model",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "The helper can use a different model from the parent."
+    },
+    {
+     "key": "own_tools",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "The helper can have its own tool list."
+    },
+    {
+     "key": "parallel",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Several helpers can run at once."
+    },
+    {
+     "key": "shares_parent_context",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "no = isolated context window; optional = fork or share mode exists; yes = shares."
+    }
+   ],
+   "native_name": "multiagent: subagents and dynamic workflows",
+   "aliases": [],
+   "support": "full",
+   "dimension_values": {
+    "blocking": "unknown",
+    "parallel": "yes",
+    "own_model": "yes",
+    "own_tools": "yes",
+    "background": "yes",
+    "shares_parent_context": "no"
+   },
+   "notes": "Subagents each work in their own context-isolated session thread; threads persist and take follow-ups. Dynamic workflows run many agents in the background as one workflow run. All agents share the sandbox filesystem and vault credentials. Up to 20 predefined subagents per list. Each listed agent has its own model and MCP servers.",
+   "source": "https://platform.claude.com/docs/en/managed-agents/multiagent-orchestration",
+   "checked_on": "2026-12-05",
+   "confidence": "docs"
+  },
+  {
+   "platform_id": "claude-managed-agents",
+   "feature_id": "instructions",
+   "feature_name": "Instructions and system prompt",
+   "composition_part": "instructions",
+   "dimensions": [
+    {
+     "key": "system_prompt",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "A system prompt field."
+    },
+    {
+     "key": "instruction_files",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Instruction files such as AGENTS.md or CLAUDE.md."
+    },
+    {
+     "key": "layered_scopes",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Instruction layers (org, user, project)."
+    }
+   ],
+   "native_name": "system field on a versioned agent",
+   "aliases": [],
+   "support": "full",
+   "dimension_values": {
+    "system_prompt": "yes",
+    "layered_scopes": "partial",
+    "instruction_files": "unknown"
+   },
+   "notes": "Agents are versioned; a session can override system for one run. File-based instruction files were not found.",
+   "source": "https://platform.claude.com/docs/en/managed-agents/agent-setup",
+   "checked_on": "2026-12-05",
+   "confidence": "docs"
+  },
+  {
+   "platform_id": "claude-managed-agents",
+   "feature_id": "agent_skills",
+   "feature_name": "Agent Skills support",
+   "composition_part": "skill",
+   "dimensions": [
+    {
+     "key": "skill_md_folders",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Loads SKILL.md folders in the Agent Skills format."
+    },
+    {
+     "key": "bundled_files",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Skill reference files load on demand."
+    },
+    {
+     "key": "bundled_scripts",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Skill scripts can run."
+    },
+    {
+     "key": "versioned_registry",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Skills are stored and versioned in a registry."
+    }
+   ],
+   "native_name": "Skills",
+   "aliases": [],
+   "support": "full",
+   "dimension_values": {
+    "bundled_files": "unknown",
+    "bundled_scripts": "unknown",
+    "skill_md_folders": "yes",
+    "versioned_registry": "yes"
+   },
+   "notes": "Skills with progressive disclosure on the agent. Skills API has create-version endpoints.",
+   "source": "https://platform.claude.com/docs/en/managed-agents/agent-setup",
+   "checked_on": "2026-12-05",
+   "confidence": "docs"
+  },
+  {
+   "platform_id": "claude-managed-agents",
+   "feature_id": "channels",
+   "feature_name": "Channels",
+   "composition_part": "tool",
+   "dimensions": [
+    {
+     "key": "slack",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Slack channel."
+    },
+    {
+     "key": "teams",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Microsoft Teams channel."
+    },
+    {
+     "key": "email",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Email channel."
+    },
+    {
+     "key": "web",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Web chat or API endpoint for people."
+    }
+   ],
+   "native_name": null,
+   "aliases": [],
+   "support": "unknown",
+   "dimension_values": {
+    "web": "unknown",
+    "email": "unknown",
+    "slack": "unknown",
+    "teams": "unknown"
+   },
+   "notes": "No channel adapters found in the Managed Agents pages read; sessions are driven by API events. Webhooks go out, not in.",
+   "source": "https://platform.claude.com/docs/en/managed-agents/overview",
+   "checked_on": "2026-12-05",
+   "confidence": "docs"
+  },
+  {
+   "platform_id": "claude-managed-agents",
+   "feature_id": "custom_code_tools",
+   "feature_name": "Custom code tools",
+   "composition_part": "tool",
+   "dimensions": [
+    {
+     "key": "define_in_code",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Tool is defined by writing code (not only configuration)."
+    },
+    {
+     "key": "runs_in_agent_process",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Tool code runs in the same process as the agent loop."
+    },
+    {
+     "key": "approval_gate",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "A human or policy approval can gate a tool call."
+    },
+    {
+     "key": "hosted_execution",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "The platform hosts and runs the tool code for you."
+    }
+   ],
+   "native_name": "custom tools in agent tools",
+   "aliases": [],
+   "support": "full",
+   "dimension_values": {
+    "approval_gate": "yes",
+    "define_in_code": "yes",
+    "hosted_execution": "unknown",
+    "runs_in_agent_process": "unknown"
+   },
+   "notes": "Agent tools combine pre-built toolset, MCP tools and custom tools. Permission policies exist (default always_allow). Where custom tool code runs was not read.",
+   "source": "https://platform.claude.com/docs/en/managed-agents/agent-setup",
+   "checked_on": "2026-12-05",
+   "confidence": "docs"
+  },
+  {
+   "platform_id": "claude-managed-agents",
+   "feature_id": "mcp_client",
+   "feature_name": "MCP client support",
+   "composition_part": "tool",
+   "dimensions": [
+    {
+     "key": "stdio",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Can launch a local MCP server process."
+    },
+    {
+     "key": "remote_http",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Can call a remote MCP server over streamable HTTP."
+    },
+    {
+     "key": "oauth",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Supports OAuth sign-in to MCP servers (partial = headers or interactive only)."
+    }
+   ],
+   "native_name": "mcp_servers, vault credentials",
+   "aliases": [],
+   "support": "full",
+   "dimension_values": {
+    "oauth": "yes",
+    "stdio": "unknown",
+    "remote_http": "unknown"
+   },
+   "notes": "Agent-scoped MCP servers; credentials come from vaults (session-scoped). Supported transports are on the reference page, which was not read.",
+   "source": "https://platform.claude.com/docs/en/managed-agents/multiagent-orchestration",
+   "checked_on": "2026-12-05",
+   "confidence": "docs"
+  },
+  {
+   "platform_id": "claude-managed-agents",
+   "feature_id": "sandbox_code_execution",
+   "feature_name": "Sandbox and code execution",
+   "composition_part": "tool",
+   "dimensions": [
+    {
+     "key": "isolated_sandbox",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Code runs in an isolated sandbox (partial = OS-level limits only)."
+    },
+    {
+     "key": "shell",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Shell access."
+    },
+    {
+     "key": "persistent_filesystem",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Files persist across steps or sessions."
+    },
+    {
+     "key": "network_control",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Network allow or deny lists."
+    }
+   ],
+   "native_name": "Environments (cloud sandbox or self-hosted)",
+   "aliases": [],
+   "support": "full",
+   "dimension_values": {
+    "shell": "yes",
+    "network_control": "yes",
+    "isolated_sandbox": "yes",
+    "persistent_filesystem": "yes"
+   },
+   "notes": "Built-in bash, file tools and web fetch; networking can be limited per environment; self-hosted sandboxes on your own infrastructure.",
+   "source": "https://platform.claude.com/docs/en/managed-agents/overview",
+   "checked_on": "2026-12-05",
+   "confidence": "docs"
+  },
+  {
+   "platform_id": "claude-managed-agents",
+   "feature_id": "schedules_background",
+   "feature_name": "Schedules and background work",
+   "composition_part": "tool",
+   "dimensions": [
+    {
+     "key": "cron",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Recurring schedule by cron or similar."
+    },
+    {
+     "key": "event_triggers",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Starts on an outside event."
+    },
+    {
+     "key": "survives_without_session",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Runs without an open session or running laptop."
+    },
+    {
+     "key": "self_scheduling",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "The agent can set its own follow-up."
+    }
+   ],
+   "native_name": "Scheduled deployments",
+   "aliases": [],
+   "support": "full",
+   "dimension_values": {
+    "cron": "yes",
+    "event_triggers": "partial",
+    "self_scheduling": "unknown",
+    "survives_without_session": "yes"
+   },
+   "notes": "Cron with timezone, minute granularity, up to 15 percent jitter (5s to 9 min), 1,000 per org, manual run endpoint, webhooks for results. No catch-up of missed runs. Budget cap per run. Inbound triggers other than schedule and manual run were not found.",
+   "source": "https://platform.claude.com/docs/en/managed-agents/scheduled-deployments",
+   "checked_on": "2026-12-05",
+   "confidence": "docs"
+  },
+  {
+   "platform_id": "deep-agents",
+   "feature_id": "a2a",
+   "feature_name": "A2A support",
+   "composition_part": "agent",
+   "dimensions": [
+    {
+     "key": "serve",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Can expose the agent over A2A."
+    },
+    {
+     "key": "call",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Can call remote A2A agents."
+    }
+   ],
+   "native_name": null,
+   "aliases": [],
+   "support": "unknown",
+   "dimension_values": {
+    "call": "unknown",
+    "serve": "unknown"
+   },
+   "notes": "A2A comes from Agent Server hosting, not the SDK.",
+   "source": "https://docs.langchain.com/langsmith/server-a2a",
+   "checked_on": "2026-12-05",
+   "confidence": "docs"
+  },
+  {
+   "platform_id": "deep-agents",
+   "feature_id": "model_choice",
+   "feature_name": "Model choice per role",
+   "composition_part": "agent",
+   "dimensions": [
+    {
+     "key": "per_role_model",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "A different model per role or helper."
+    },
+    {
+     "key": "multi_provider",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Models from more than one provider."
+    }
+   ],
+   "native_name": "model on each subagent",
+   "aliases": [],
+   "support": "full",
+   "dimension_values": {
+    "multi_provider": "yes",
+    "per_role_model": "yes"
+   },
+   "notes": "Provider string or chat model object; omitted means the main agent model. Async subagent per-model setting not described.",
+   "source": "https://docs.langchain.com/oss/python/deepagents/subagents",
+   "checked_on": "2026-12-05",
+   "confidence": "docs"
+  },
+  {
+   "platform_id": "deep-agents",
+   "feature_id": "tracing_evaluation",
+   "feature_name": "Tracing and evaluation",
+   "composition_part": "agent",
+   "dimensions": [
+    {
+     "key": "tracing",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Built-in tracing."
+    },
+    {
+     "key": "otel_export",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Exports OpenTelemetry."
+    },
+    {
+     "key": "built_in_eval",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Built-in evaluation."
+    }
+   ],
+   "native_name": null,
+   "aliases": [],
+   "support": "unknown",
+   "dimension_values": {
+    "tracing": "unknown",
+    "otel_export": "unknown",
+    "built_in_eval": "unknown"
+   },
+   "notes": "LangSmith tracing pages were not read.",
+   "source": "https://docs.langchain.com/oss/python/deepagents/overview",
+   "checked_on": "2026-12-05",
+   "confidence": "docs"
+  },
+  {
+   "platform_id": "deep-agents",
+   "feature_id": "memory",
+   "feature_name": "Memory",
+   "composition_part": "file",
+   "dimensions": [
+    {
+     "key": "scope_conversation",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Memory kept for one conversation or thread."
+    },
+    {
+     "key": "scope_person",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Memory kept per person."
+    },
+    {
+     "key": "scope_agent",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Memory shared by everyone who uses one agent."
+    },
+    {
+     "key": "scope_team",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Memory shared by a team."
+    },
+    {
+     "key": "scope_org",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Memory shared by an organization."
+    },
+    {
+     "key": "duration",
+     "graded": false,
+     "values": "free text",
+     "description": "How long memory lasts (free text, not graded)."
+    },
+    {
+     "key": "readers",
+     "graded": false,
+     "values": "free text",
+     "description": "Who can read memory (free text, not graded)."
+    },
+    {
+     "key": "retrieval",
+     "graded": false,
+     "values": "free text",
+     "description": "How memory is brought back (free text, not graded)."
+    },
+    {
+     "key": "limits",
+     "graded": false,
+     "values": "free text",
+     "description": "Size and count limits (free text, not graded)."
+    }
+   ],
+   "native_name": "AGENTS.md memory files; /memories/ routed to StoreBackend",
+   "aliases": [],
+   "support": "full",
+   "dimension_values": {
+    "limits": "concurrent writes are last-write-wins; consolidation agent on cron means new memories appear next conversation",
+    "readers": "the agent; read-only enforced by permissions or hooks",
+    "duration": "persists across threads (store); checkpoints keep thread state",
+    "retrieval": "loaded into the system prompt, or read on demand with file tools",
+    "scope_org": "yes",
+    "scope_team": "unknown",
+    "scope_agent": "yes",
+    "scope_person": "yes",
+    "scope_conversation": "yes"
+   },
+   "notes": "Agent scope (namespace = assistant ID, all users share), user scope (namespace = user identity), and an organization-level shared namespace usually read-only. Prompt-injection risk in shared scopes. This is the Design agent pattern (/memories/agent, /memories/user).",
+   "source": "https://docs.langchain.com/oss/python/deepagents/memory",
+   "checked_on": "2026-12-05",
+   "confidence": "docs"
+  },
+  {
+   "platform_id": "deep-agents",
+   "feature_id": "helpers",
+   "feature_name": "Sub-agents / helpers",
+   "composition_part": "helper",
+   "dimensions": [
+    {
+     "key": "background",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Can run while the parent continues. yes/no/unknown."
+    },
+    {
+     "key": "blocking",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Parent waits for the result. yes/no/unknown."
+    },
+    {
+     "key": "own_model",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "The helper can use a different model from the parent."
+    },
+    {
+     "key": "own_tools",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "The helper can have its own tool list."
+    },
+    {
+     "key": "parallel",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Several helpers can run at once."
+    },
+    {
+     "key": "shares_parent_context",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "no = isolated context window; optional = fork or share mode exists; yes = shares."
+    }
+   ],
+   "native_name": "SubAgent via task tool; async subagents",
+   "aliases": [],
+   "support": "full",
+   "dimension_values": {
+    "blocking": "yes",
+    "parallel": "yes",
+    "own_model": "yes",
+    "own_tools": "yes",
+    "background": "yes",
+    "shares_parent_context": "optional"
+   },
+   "notes": "Sync subagents block the supervisor and return one report; async subagents return a task ID at once with start, check, update, cancel, list tools and can run on any Agent Protocol server. Isolated context by default; fork mode (beta, 0.7.13+) inherits the parent history. Subagents set own model and tools (setting tools replaces the parent list). Subagents are stateless.",
+   "source": "https://docs.langchain.com/oss/python/deepagents/subagents",
+   "checked_on": "2026-12-05",
+   "confidence": "docs"
+  },
+  {
+   "platform_id": "deep-agents",
+   "feature_id": "instructions",
+   "feature_name": "Instructions and system prompt",
+   "composition_part": "instructions",
+   "dimensions": [
+    {
+     "key": "system_prompt",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "A system prompt field."
+    },
+    {
+     "key": "instruction_files",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Instruction files such as AGENTS.md or CLAUDE.md."
+    },
+    {
+     "key": "layered_scopes",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Instruction layers (org, user, project)."
+    }
+   ],
+   "native_name": "system prompt and AGENTS.md",
+   "aliases": [],
+   "support": "full",
+   "dimension_values": {
+    "system_prompt": "yes",
+    "layered_scopes": "unknown",
+    "instruction_files": "yes"
+   },
+   "notes": "AGENTS.md files are loaded through the memory parameter.",
+   "source": "https://docs.langchain.com/oss/python/deepagents/overview",
+   "checked_on": "2026-12-05",
+   "confidence": "docs"
+  },
+  {
+   "platform_id": "deep-agents",
+   "feature_id": "agent_skills",
+   "feature_name": "Agent Skills support",
+   "composition_part": "skill",
+   "dimensions": [
+    {
+     "key": "skill_md_folders",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Loads SKILL.md folders in the Agent Skills format."
+    },
+    {
+     "key": "bundled_files",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Skill reference files load on demand."
+    },
+    {
+     "key": "bundled_scripts",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Skill scripts can run."
+    },
+    {
+     "key": "versioned_registry",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Skills are stored and versioned in a registry."
+    }
+   ],
+   "native_name": "Agent Skills (SKILL.md)",
+   "aliases": [],
+   "support": "full",
+   "dimension_values": {
+    "bundled_files": "yes",
+    "bundled_scripts": "unknown",
+    "skill_md_folders": "yes",
+    "versioned_registry": "yes"
+   },
+   "notes": "Progressive loading. Custom subagents do not inherit skills unless configured. LangSmith Context Hub stores versioned skill repos with commit history and environment promotion.",
+   "source": "https://docs.langchain.com/oss/python/deepagents/overview",
+   "checked_on": "2026-12-05",
+   "confidence": "docs"
+  },
+  {
+   "platform_id": "deep-agents",
+   "feature_id": "channels",
+   "feature_name": "Channels",
+   "composition_part": "tool",
+   "dimensions": [
+    {
+     "key": "slack",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Slack channel."
+    },
+    {
+     "key": "teams",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Microsoft Teams channel."
+    },
+    {
+     "key": "email",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Email channel."
+    },
+    {
+     "key": "web",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Web chat or API endpoint for people."
+    }
+   ],
+   "native_name": "Managed Deep Agents channels/ directory",
+   "aliases": [],
+   "support": "partial",
+   "dimension_values": {
+    "web": "unknown",
+    "email": "unknown",
+    "slack": "yes",
+    "teams": "unknown"
+   },
+   "notes": "The open source SDK has no channel layer; Slack comes from Managed Deep Agents.",
+   "source": "https://docs.langchain.com/langsmith/managed-deep-agents",
+   "checked_on": "2026-12-05",
+   "confidence": "docs"
+  },
+  {
+   "platform_id": "deep-agents",
+   "feature_id": "custom_code_tools",
+   "feature_name": "Custom code tools",
+   "composition_part": "tool",
+   "dimensions": [
+    {
+     "key": "define_in_code",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Tool is defined by writing code (not only configuration)."
+    },
+    {
+     "key": "runs_in_agent_process",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Tool code runs in the same process as the agent loop."
+    },
+    {
+     "key": "approval_gate",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "A human or policy approval can gate a tool call."
+    },
+    {
+     "key": "hosted_execution",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "The platform hosts and runs the tool code for you."
+    }
+   ],
+   "native_name": "Python or JS functions in tools=",
+   "aliases": [],
+   "support": "full",
+   "dimension_values": {
+    "approval_gate": "yes",
+    "define_in_code": "yes",
+    "hosted_execution": "no",
+    "runs_in_agent_process": "yes"
+   },
+   "notes": "interrupt_on pauses before named tools (needs a checkpointer).",
+   "source": "https://docs.langchain.com/oss/python/deepagents/overview",
+   "checked_on": "2026-12-05",
+   "confidence": "docs"
+  },
+  {
+   "platform_id": "deep-agents",
+   "feature_id": "mcp_client",
+   "feature_name": "MCP client support",
+   "composition_part": "tool",
+   "dimensions": [
+    {
+     "key": "stdio",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Can launch a local MCP server process."
+    },
+    {
+     "key": "remote_http",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Can call a remote MCP server over streamable HTTP."
+    },
+    {
+     "key": "oauth",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Supports OAuth sign-in to MCP servers (partial = headers or interactive only)."
+    }
+   ],
+   "native_name": "MCP tools passed in tools=",
+   "aliases": [],
+   "support": "partial",
+   "dimension_values": {
+    "oauth": "unknown",
+    "stdio": "unknown",
+    "remote_http": "unknown"
+   },
+   "notes": "Overview says tools from any MCP server can be passed in. Transports and OAuth are handled by the adapter package, not documented on the page read.",
+   "source": "https://docs.langchain.com/oss/python/deepagents/overview",
+   "checked_on": "2026-12-05",
+   "confidence": "docs"
+  },
+  {
+   "platform_id": "deep-agents",
+   "feature_id": "sandbox_code_execution",
+   "feature_name": "Sandbox and code execution",
+   "composition_part": "tool",
+   "dimensions": [
+    {
+     "key": "isolated_sandbox",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Code runs in an isolated sandbox (partial = OS-level limits only)."
+    },
+    {
+     "key": "shell",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Shell access."
+    },
+    {
+     "key": "persistent_filesystem",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Files persist across steps or sessions."
+    },
+    {
+     "key": "network_control",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Network allow or deny lists."
+    }
+   ],
+   "native_name": "Sandbox backends (execute tool); QuickJS interpreter",
+   "aliases": [],
+   "support": "full",
+   "dimension_values": {
+    "shell": "yes",
+    "network_control": "unknown",
+    "isolated_sandbox": "yes",
+    "persistent_filesystem": "unknown"
+   },
+   "notes": "Sandbox backends add an execute tool for shell. Permission rules do not apply to sandbox backends. Interpreter runs JS in QuickJS with no shell, package or network access.",
+   "source": "https://docs.langchain.com/oss/python/deepagents/overview",
+   "checked_on": "2026-12-05",
+   "confidence": "docs"
+  },
+  {
+   "platform_id": "deep-agents",
+   "feature_id": "schedules_background",
+   "feature_name": "Schedules and background work",
+   "composition_part": "tool",
+   "dimensions": [
+    {
+     "key": "cron",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Recurring schedule by cron or similar."
+    },
+    {
+     "key": "event_triggers",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Starts on an outside event."
+    },
+    {
+     "key": "survives_without_session",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Runs without an open session or running laptop."
+    },
+    {
+     "key": "self_scheduling",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "The agent can set its own follow-up."
+    }
+   ],
+   "native_name": "LangSmith cron jobs (Agent Server); async subagents",
+   "aliases": [],
+   "support": "partial",
+   "dimension_values": {
+    "cron": "yes",
+    "event_triggers": "unknown",
+    "self_scheduling": "unknown",
+    "survives_without_session": "yes"
+   },
+   "notes": "Cron on Agent Server, UTC only. The tool named schedule_wakeup was NOT found in the docs read or by search; the closest found is Managed Deep Agents schedules and a v0.9 release line about agents scheduling their own follow-ups (not opened).",
+   "source": "https://docs.langchain.com/oss/python/deepagents/memory",
+   "checked_on": "2026-12-05",
+   "confidence": "docs"
+  },
+  {
+   "platform_id": "google-adk",
+   "feature_id": "a2a",
+   "feature_name": "A2A support",
+   "composition_part": "agent",
+   "dimensions": [
+    {
+     "key": "serve",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Can expose the agent over A2A."
+    },
+    {
+     "key": "call",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Can call remote A2A agents."
+    }
+   ],
+   "native_name": "A2A server and RemoteA2aAgent",
+   "aliases": [],
+   "support": "full",
+   "dimension_values": {
+    "call": "yes",
+    "serve": "yes"
+   },
+   "notes": "Expose in Python, Go, Java. Consume in Python, Go, Java, Kotlin. Supports reasoning trace preservation, long-running tools, artifact passing.",
+   "source": "https://adk.dev/a2a/intro/",
+   "checked_on": "2026-12-05",
+   "confidence": "docs"
+  },
+  {
+   "platform_id": "google-adk",
+   "feature_id": "model_choice",
+   "feature_name": "Model choice per role",
+   "composition_part": "agent",
+   "dimensions": [
+    {
+     "key": "per_role_model",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "A different model per role or helper."
+    },
+    {
+     "key": "multi_provider",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Models from more than one provider."
+    }
+   ],
+   "native_name": "Models for Agents",
+   "aliases": [],
+   "support": "full",
+   "dimension_values": {
+    "multi_provider": "yes",
+    "per_role_model": "yes"
+   },
+   "notes": "Gemini, Claude, OpenAI, Ollama, vLLM, LiteLLM. Per-agent model named on the multi-agent topic list.",
+   "source": "https://adk.dev/",
+   "checked_on": "2026-12-05",
+   "confidence": "docs"
+  },
+  {
+   "platform_id": "google-adk",
+   "feature_id": "tracing_evaluation",
+   "feature_name": "Tracing and evaluation",
+   "composition_part": "agent",
+   "dimensions": [
+    {
+     "key": "tracing",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Built-in tracing."
+    },
+    {
+     "key": "otel_export",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Exports OpenTelemetry."
+    },
+    {
+     "key": "built_in_eval",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Built-in evaluation."
+    }
+   ],
+   "native_name": "OpenTelemetry traces; adk eval",
+   "aliases": [],
+   "support": "full",
+   "dimension_values": {
+    "tracing": "yes",
+    "otel_export": "yes",
+    "built_in_eval": "yes"
+   },
+   "notes": "Spans follow OTel GenAI conventions, OTLP to any backend, Cloud Trace flag. Eval: test files, evalsets, user simulation, criteria (tool trajectory, response match, LLM-judged, rubric, safety).",
+   "source": "https://adk.dev/observability/traces/",
+   "checked_on": "2026-12-05",
+   "confidence": "docs"
+  },
+  {
+   "platform_id": "google-adk",
+   "feature_id": "memory",
+   "feature_name": "Memory",
+   "composition_part": "file",
+   "dimensions": [
+    {
+     "key": "scope_conversation",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Memory kept for one conversation or thread."
+    },
+    {
+     "key": "scope_person",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Memory kept per person."
+    },
+    {
+     "key": "scope_agent",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Memory shared by everyone who uses one agent."
+    },
+    {
+     "key": "scope_team",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Memory shared by a team."
+    },
+    {
+     "key": "scope_org",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Memory shared by an organization."
+    },
+    {
+     "key": "duration",
+     "graded": false,
+     "values": "free text",
+     "description": "How long memory lasts (free text, not graded)."
+    },
+    {
+     "key": "readers",
+     "graded": false,
+     "values": "free text",
+     "description": "Who can read memory (free text, not graded)."
+    },
+    {
+     "key": "retrieval",
+     "graded": false,
+     "values": "free text",
+     "description": "How memory is brought back (free text, not graded)."
+    },
+    {
+     "key": "limits",
+     "graded": false,
+     "values": "free text",
+     "description": "Size and count limits (free text, not graded)."
+    }
+   ],
+   "native_name": "MemoryService (InMemory, Memory Bank, RAG)",
+   "aliases": [],
+   "support": "full",
+   "dimension_values": {
+    "limits": "one memory service per framework configuration",
+    "readers": "unknown",
+    "duration": "InMemory lost on restart; Memory Bank and RAG managed",
+    "retrieval": "preload_memory tool each turn or load_memory tool on demand; keyword or semantic",
+    "scope_org": "unknown",
+    "scope_team": "unknown",
+    "scope_agent": "yes",
+    "scope_person": "yes",
+    "scope_conversation": "no"
+   },
+   "notes": "Memories are organized by app_name and user_id. Sessions and State are separate conversation-level features.",
+   "source": "https://adk.dev/sessions/memory/",
+   "checked_on": "2026-12-05",
+   "confidence": "docs"
+  },
+  {
+   "platform_id": "google-adk",
+   "feature_id": "helpers",
+   "feature_name": "Sub-agents / helpers",
+   "composition_part": "helper",
+   "dimensions": [
+    {
+     "key": "background",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Can run while the parent continues. yes/no/unknown."
+    },
+    {
+     "key": "blocking",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Parent waits for the result. yes/no/unknown."
+    },
+    {
+     "key": "own_model",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "The helper can use a different model from the parent."
+    },
+    {
+     "key": "own_tools",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "The helper can have its own tool list."
+    },
+    {
+     "key": "parallel",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Several helpers can run at once."
+    },
+    {
+     "key": "shares_parent_context",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "no = isolated context window; optional = fork or share mode exists; yes = shares."
+    }
+   ],
+   "native_name": "sub_agents, AgentTool, workflow agents",
+   "aliases": [],
+   "support": "full",
+   "dimension_values": {
+    "blocking": "unknown",
+    "parallel": "yes",
+    "own_model": "yes",
+    "own_tools": "unknown",
+    "background": "unknown",
+    "shares_parent_context": "yes"
+   },
+   "notes": "Topic list on the multi-agent page names sub-agents, AgentTool, parallel agents, a separate model per agent, shared session state, background versus blocking. The page is a redirect stub; behaviour of each was not read.",
+   "source": "https://adk.dev/workflows/",
+   "checked_on": "2026-12-05",
+   "confidence": "docs"
+  },
+  {
+   "platform_id": "google-adk",
+   "feature_id": "instructions",
+   "feature_name": "Instructions and system prompt",
+   "composition_part": "instructions",
+   "dimensions": [
+    {
+     "key": "system_prompt",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "A system prompt field."
+    },
+    {
+     "key": "instruction_files",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Instruction files such as AGENTS.md or CLAUDE.md."
+    },
+    {
+     "key": "layered_scopes",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Instruction layers (org, user, project)."
+    }
+   ],
+   "native_name": null,
+   "aliases": [],
+   "support": "unknown",
+   "dimension_values": {
+    "system_prompt": "unknown",
+    "layered_scopes": "unknown",
+    "instruction_files": "unknown"
+   },
+   "notes": "Instruction fields were not read.",
+   "source": "https://adk.dev/",
+   "checked_on": "2026-12-05",
+   "confidence": "docs"
+  },
+  {
+   "platform_id": "google-adk",
+   "feature_id": "agent_skills",
+   "feature_name": "Agent Skills support",
+   "composition_part": "skill",
+   "dimensions": [
+    {
+     "key": "skill_md_folders",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Loads SKILL.md folders in the Agent Skills format."
+    },
+    {
+     "key": "bundled_files",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Skill reference files load on demand."
+    },
+    {
+     "key": "bundled_scripts",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Skill scripts can run."
+    },
+    {
+     "key": "versioned_registry",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Skills are stored and versioned in a registry."
+    }
+   ],
+   "native_name": "Skills (SkillToolset)",
+   "aliases": [],
+   "support": "full",
+   "dimension_values": {
+    "bundled_files": "yes",
+    "bundled_scripts": "yes",
+    "skill_md_folders": "yes",
+    "versioned_registry": "unknown"
+   },
+   "notes": "Agent Skills spec: SKILL.md plus references/, assets/, scripts/ (.py .js .ts). Python since 1.25.0; experimental in TypeScript and Kotlin.",
+   "source": "https://adk.dev/skills/",
+   "checked_on": "2026-12-05",
+   "confidence": "docs"
+  },
+  {
+   "platform_id": "google-adk",
+   "feature_id": "channels",
+   "feature_name": "Channels",
+   "composition_part": "tool",
+   "dimensions": [
+    {
+     "key": "slack",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Slack channel."
+    },
+    {
+     "key": "teams",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Microsoft Teams channel."
+    },
+    {
+     "key": "email",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Email channel."
+    },
+    {
+     "key": "web",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Web chat or API endpoint for people."
+    }
+   ],
+   "native_name": null,
+   "aliases": [],
+   "support": "unknown",
+   "dimension_values": {
+    "web": "unknown",
+    "email": "unknown",
+    "slack": "unknown",
+    "teams": "unknown"
+   },
+   "notes": "Not in the ADK navigation read.",
+   "source": "https://adk.dev/",
+   "checked_on": "2026-12-05",
+   "confidence": "docs"
+  },
+  {
+   "platform_id": "google-adk",
+   "feature_id": "custom_code_tools",
+   "feature_name": "Custom code tools",
+   "composition_part": "tool",
+   "dimensions": [
+    {
+     "key": "define_in_code",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Tool is defined by writing code (not only configuration)."
+    },
+    {
+     "key": "runs_in_agent_process",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Tool code runs in the same process as the agent loop."
+    },
+    {
+     "key": "approval_gate",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "A human or policy approval can gate a tool call."
+    },
+    {
+     "key": "hosted_execution",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "The platform hosts and runs the tool code for you."
+    }
+   ],
+   "native_name": "Function tools, OpenAPI tools",
+   "aliases": [],
+   "support": "full",
+   "dimension_values": {
+    "approval_gate": "unknown",
+    "define_in_code": "yes",
+    "hosted_execution": "no",
+    "runs_in_agent_process": "yes"
+   },
+   "notes": "Plain functions as tools. Approval gating not read.",
+   "source": "https://adk.dev/",
+   "checked_on": "2026-12-05",
+   "confidence": "docs"
+  },
+  {
+   "platform_id": "google-adk",
+   "feature_id": "mcp_client",
+   "feature_name": "MCP client support",
+   "composition_part": "tool",
+   "dimensions": [
+    {
+     "key": "stdio",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Can launch a local MCP server process."
+    },
+    {
+     "key": "remote_http",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Can call a remote MCP server over streamable HTTP."
+    },
+    {
+     "key": "oauth",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Supports OAuth sign-in to MCP servers (partial = headers or interactive only)."
+    }
+   ],
+   "native_name": "McpToolset",
+   "aliases": [],
+   "support": "full",
+   "dimension_values": {
+    "oauth": "yes",
+    "stdio": "yes",
+    "remote_http": "yes"
+   },
+   "notes": "Stdio, SSE and streamable HTTP. OAuth 2.0 with auth_scheme and auth_credential, token refresh handled. tool_filter and timeouts available.",
+   "source": "https://adk.dev/tools-custom/mcp-tools/",
+   "checked_on": "2026-12-05",
+   "confidence": "docs"
+  },
+  {
+   "platform_id": "google-adk",
+   "feature_id": "sandbox_code_execution",
+   "feature_name": "Sandbox and code execution",
+   "composition_part": "tool",
+   "dimensions": [
+    {
+     "key": "isolated_sandbox",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Code runs in an isolated sandbox (partial = OS-level limits only)."
+    },
+    {
+     "key": "shell",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Shell access."
+    },
+    {
+     "key": "persistent_filesystem",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Files persist across steps or sessions."
+    },
+    {
+     "key": "network_control",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Network allow or deny lists."
+    }
+   ],
+   "native_name": null,
+   "aliases": [],
+   "support": "unknown",
+   "dimension_values": {
+    "shell": "unknown",
+    "network_control": "unknown",
+    "isolated_sandbox": "unknown",
+    "persistent_filesystem": "unknown"
+   },
+   "notes": "Code execution is not listed in the ADK navigation read.",
+   "source": "https://adk.dev/",
+   "checked_on": "2026-12-05",
+   "confidence": "docs"
+  },
+  {
+   "platform_id": "google-adk",
+   "feature_id": "schedules_background",
+   "feature_name": "Schedules and background work",
+   "composition_part": "tool",
+   "dimensions": [
+    {
+     "key": "cron",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Recurring schedule by cron or similar."
+    },
+    {
+     "key": "event_triggers",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Starts on an outside event."
+    },
+    {
+     "key": "survives_without_session",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Runs without an open session or running laptop."
+    },
+    {
+     "key": "self_scheduling",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "The agent can set its own follow-up."
+    }
+   ],
+   "native_name": null,
+   "aliases": [],
+   "support": "unknown",
+   "dimension_values": {
+    "cron": "unknown",
+    "event_triggers": "unknown",
+    "self_scheduling": "unknown",
+    "survives_without_session": "unknown"
+   },
+   "notes": "Not in the ADK navigation read; deployment targets listed are Agent Runtime, Cloud Run, GKE.",
+   "source": "https://adk.dev/",
+   "checked_on": "2026-12-05",
+   "confidence": "docs"
+  },
+  {
+   "platform_id": "langsmith-agent-server",
+   "feature_id": "a2a",
+   "feature_name": "A2A support",
+   "composition_part": "agent",
+   "dimensions": [
+    {
+     "key": "serve",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Can expose the agent over A2A."
+    },
+    {
+     "key": "call",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Can call remote A2A agents."
+    }
+   ],
+   "native_name": "A2A endpoint /a2a/{assistant_id}",
+   "aliases": [],
+   "support": "full",
+   "dimension_values": {
+    "call": "unknown",
+    "serve": "yes"
+   },
+   "notes": "Serves A2A v1.0 JSON-RPC (also four v0.3 method names); agent card per assistant; needs a messages key in state; gRPC and HTTP+JSON not implemented; turn off with disable_a2a. Whether it calls other A2A agents was not covered.",
+   "source": "https://docs.langchain.com/langsmith/server-a2a",
+   "checked_on": "2026-12-05",
+   "confidence": "docs"
+  },
+  {
+   "platform_id": "langsmith-agent-server",
+   "feature_id": "model_choice",
+   "feature_name": "Model choice per role",
+   "composition_part": "agent",
+   "dimensions": [
+    {
+     "key": "per_role_model",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "A different model per role or helper."
+    },
+    {
+     "key": "multi_provider",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Models from more than one provider."
+    }
+   ],
+   "native_name": null,
+   "aliases": [],
+   "support": "unknown",
+   "dimension_values": {
+    "multi_provider": "unknown",
+    "per_role_model": "unknown"
+   },
+   "notes": "Set by the graph.",
+   "source": "https://docs.langchain.com/langsmith/deployment",
+   "checked_on": "2026-12-05",
+   "confidence": "docs"
+  },
+  {
+   "platform_id": "langsmith-agent-server",
+   "feature_id": "tracing_evaluation",
+   "feature_name": "Tracing and evaluation",
+   "composition_part": "agent",
+   "dimensions": [
+    {
+     "key": "tracing",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Built-in tracing."
+    },
+    {
+     "key": "otel_export",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Exports OpenTelemetry."
+    },
+    {
+     "key": "built_in_eval",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Built-in evaluation."
+    }
+   ],
+   "native_name": "LangSmith Engine on traces",
+   "aliases": [],
+   "support": "partial",
+   "dimension_values": {
+    "tracing": "yes",
+    "otel_export": "unknown",
+    "built_in_eval": "unknown"
+   },
+   "notes": "Page says Engine finds and fixes recurring failures in traces; tracing and eval pages not read.",
+   "source": "https://docs.langchain.com/langsmith/deployment",
+   "checked_on": "2026-12-05",
+   "confidence": "docs"
+  },
+  {
+   "platform_id": "langsmith-agent-server",
+   "feature_id": "memory",
+   "feature_name": "Memory",
+   "composition_part": "file",
+   "dimensions": [
+    {
+     "key": "scope_conversation",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Memory kept for one conversation or thread."
+    },
+    {
+     "key": "scope_person",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Memory kept per person."
+    },
+    {
+     "key": "scope_agent",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Memory shared by everyone who uses one agent."
+    },
+    {
+     "key": "scope_team",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Memory shared by a team."
+    },
+    {
+     "key": "scope_org",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Memory shared by an organization."
+    },
+    {
+     "key": "duration",
+     "graded": false,
+     "values": "free text",
+     "description": "How long memory lasts (free text, not graded)."
+    },
+    {
+     "key": "readers",
+     "graded": false,
+     "values": "free text",
+     "description": "Who can read memory (free text, not graded)."
+    },
+    {
+     "key": "retrieval",
+     "graded": false,
+     "values": "free text",
+     "description": "How memory is brought back (free text, not graded)."
+    },
+    {
+     "key": "limits",
+     "graded": false,
+     "values": "free text",
+     "description": "Size and count limits (free text, not graded)."
+    }
+   ],
+   "native_name": null,
+   "aliases": [],
+   "support": "unknown",
+   "dimension_values": {
+    "limits": "unknown",
+    "readers": "unknown",
+    "duration": "unknown",
+    "retrieval": "unknown",
+    "scope_org": "unknown",
+    "scope_team": "unknown",
+    "scope_agent": "unknown",
+    "scope_person": "unknown",
+    "scope_conversation": "unknown"
+   },
+   "notes": "The deployment page does not cover the store.",
+   "source": "https://docs.langchain.com/langsmith/deployment",
+   "checked_on": "2026-12-05",
+   "confidence": "docs"
+  },
+  {
+   "platform_id": "langsmith-agent-server",
+   "feature_id": "helpers",
+   "feature_name": "Sub-agents / helpers",
+   "composition_part": "helper",
+   "dimensions": [
+    {
+     "key": "background",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Can run while the parent continues. yes/no/unknown."
+    },
+    {
+     "key": "blocking",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Parent waits for the result. yes/no/unknown."
+    },
+    {
+     "key": "own_model",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "The helper can use a different model from the parent."
+    },
+    {
+     "key": "own_tools",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "The helper can have its own tool list."
+    },
+    {
+     "key": "parallel",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Several helpers can run at once."
+    },
+    {
+     "key": "shares_parent_context",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "no = isolated context window; optional = fork or share mode exists; yes = shares."
+    }
+   ],
+   "native_name": "Runs and threads; hosts async subagents",
+   "aliases": [],
+   "support": "partial",
+   "dimension_values": {
+    "blocking": "unknown",
+    "parallel": "yes",
+    "own_model": "unknown",
+    "own_tools": "unknown",
+    "background": "yes",
+    "shares_parent_context": "unknown"
+   },
+   "notes": "Each async subagent run takes a worker slot (--n-jobs-per-worker). Notifications and webhooks need Agent Server.",
+   "source": "https://docs.langchain.com/oss/python/deepagents/async-subagents",
+   "checked_on": "2026-12-05",
+   "confidence": "docs"
+  },
+  {
+   "platform_id": "langsmith-agent-server",
+   "feature_id": "instructions",
+   "feature_name": "Instructions and system prompt",
+   "composition_part": "instructions",
+   "dimensions": [
+    {
+     "key": "system_prompt",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "A system prompt field."
+    },
+    {
+     "key": "instruction_files",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Instruction files such as AGENTS.md or CLAUDE.md."
+    },
+    {
+     "key": "layered_scopes",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Instruction layers (org, user, project)."
+    }
+   ],
+   "native_name": "Assistants (configuration; update prompts without redeploying)",
+   "aliases": [],
+   "support": "full",
+   "dimension_values": {
+    "system_prompt": "yes",
+    "layered_scopes": "unknown",
+    "instruction_files": "unknown"
+   },
+   "notes": "Assistants hold configuration; threads hold state; runs are workloads.",
+   "source": "https://docs.langchain.com/langsmith/deployment",
+   "checked_on": "2026-12-05",
+   "confidence": "docs"
+  },
+  {
+   "platform_id": "langsmith-agent-server",
+   "feature_id": "agent_skills",
+   "feature_name": "Agent Skills support",
+   "composition_part": "skill",
+   "dimensions": [
+    {
+     "key": "skill_md_folders",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Loads SKILL.md folders in the Agent Skills format."
+    },
+    {
+     "key": "bundled_files",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Skill reference files load on demand."
+    },
+    {
+     "key": "bundled_scripts",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Skill scripts can run."
+    },
+    {
+     "key": "versioned_registry",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Skills are stored and versioned in a registry."
+    }
+   ],
+   "native_name": null,
+   "aliases": [],
+   "support": "unknown",
+   "dimension_values": {
+    "bundled_files": "unknown",
+    "bundled_scripts": "unknown",
+    "skill_md_folders": "unknown",
+    "versioned_registry": "unknown"
+   },
+   "notes": "Skills live in Context Hub, a separate LangSmith feature.",
+   "source": "https://docs.langchain.com/langsmith/context-hub",
+   "checked_on": "2026-12-05",
+   "confidence": "docs"
+  },
+  {
+   "platform_id": "langsmith-agent-server",
+   "feature_id": "channels",
+   "feature_name": "Channels",
+   "composition_part": "tool",
+   "dimensions": [
+    {
+     "key": "slack",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Slack channel."
+    },
+    {
+     "key": "teams",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Microsoft Teams channel."
+    },
+    {
+     "key": "email",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Email channel."
+    },
+    {
+     "key": "web",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Web chat or API endpoint for people."
+    }
+   ],
+   "native_name": null,
+   "aliases": [],
+   "support": "unknown",
+   "dimension_values": {
+    "web": "unknown",
+    "email": "unknown",
+    "slack": "unknown",
+    "teams": "unknown"
+   },
+   "notes": "Not covered; Managed Deep Agents adds channels.",
+   "source": "https://docs.langchain.com/langsmith/deployment",
+   "checked_on": "2026-12-05",
+   "confidence": "docs"
+  },
+  {
+   "platform_id": "langsmith-agent-server",
+   "feature_id": "custom_code_tools",
+   "feature_name": "Custom code tools",
+   "composition_part": "tool",
+   "dimensions": [
+    {
+     "key": "define_in_code",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Tool is defined by writing code (not only configuration)."
+    },
+    {
+     "key": "runs_in_agent_process",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Tool code runs in the same process as the agent loop."
+    },
+    {
+     "key": "approval_gate",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "A human or policy approval can gate a tool call."
+    },
+    {
+     "key": "hosted_execution",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "The platform hosts and runs the tool code for you."
+    }
+   ],
+   "native_name": null,
+   "aliases": [],
+   "support": "unknown",
+   "dimension_values": {
+    "approval_gate": "unknown",
+    "define_in_code": "unknown",
+    "hosted_execution": "unknown",
+    "runs_in_agent_process": "unknown"
+   },
+   "notes": "Comes from the graph you deploy.",
+   "source": "https://docs.langchain.com/langsmith/deployment",
+   "checked_on": "2026-12-05",
+   "confidence": "docs"
+  },
+  {
+   "platform_id": "langsmith-agent-server",
+   "feature_id": "mcp_client",
+   "feature_name": "MCP client support",
+   "composition_part": "tool",
+   "dimensions": [
+    {
+     "key": "stdio",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Can launch a local MCP server process."
+    },
+    {
+     "key": "remote_http",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Can call a remote MCP server over streamable HTTP."
+    },
+    {
+     "key": "oauth",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Supports OAuth sign-in to MCP servers (partial = headers or interactive only)."
+    }
+   ],
+   "native_name": null,
+   "aliases": [],
+   "support": "unknown",
+   "dimension_values": {
+    "oauth": "unknown",
+    "stdio": "unknown",
+    "remote_http": "unknown"
+   },
+   "notes": "Server side only is documented: Agent Server exposes /mcp (streamable HTTP, POST only, JSON, no sessions). Client use not covered.",
+   "source": "https://docs.langchain.com/langsmith/server-mcp",
+   "checked_on": "2026-12-05",
+   "confidence": "docs"
+  },
+  {
+   "platform_id": "langsmith-agent-server",
+   "feature_id": "sandbox_code_execution",
+   "feature_name": "Sandbox and code execution",
+   "composition_part": "tool",
+   "dimensions": [
+    {
+     "key": "isolated_sandbox",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Code runs in an isolated sandbox (partial = OS-level limits only)."
+    },
+    {
+     "key": "shell",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Shell access."
+    },
+    {
+     "key": "persistent_filesystem",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Files persist across steps or sessions."
+    },
+    {
+     "key": "network_control",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Network allow or deny lists."
+    }
+   ],
+   "native_name": null,
+   "aliases": [],
+   "support": "unknown",
+   "dimension_values": {
+    "shell": "unknown",
+    "network_control": "unknown",
+    "isolated_sandbox": "unknown",
+    "persistent_filesystem": "unknown"
+   },
+   "notes": "Not covered.",
+   "source": "https://docs.langchain.com/langsmith/deployment",
+   "checked_on": "2026-12-05",
+   "confidence": "docs"
+  },
+  {
+   "platform_id": "langsmith-agent-server",
+   "feature_id": "schedules_background",
+   "feature_name": "Schedules and background work",
+   "composition_part": "tool",
+   "dimensions": [
+    {
+     "key": "cron",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Recurring schedule by cron or similar."
+    },
+    {
+     "key": "event_triggers",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Starts on an outside event."
+    },
+    {
+     "key": "survives_without_session",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "Runs without an open session or running laptop."
+    },
+    {
+     "key": "self_scheduling",
+     "graded": true,
+     "values": "yes | no | partial | unknown (helpers.shares_parent_context uses no | optional | yes)",
+     "description": "The agent can set its own follow-up."
+    }
+   ],
+   "native_name": "Cron jobs and background runs",
+   "aliases": [],
+   "support": "full",
+   "dimension_values": {
+    "cron": "yes",
+    "event_triggers": "unknown",
+    "self_scheduling": "unknown",
+    "survives_without_session": "yes"
+   },
+   "notes": "Cron expression + assistant ID + input; UTC only; thread-bound or stateless (on_run_completed delete or keep). No numeric limits stated. Delete unneeded crons to avoid LLM charges.",
+   "source": "https://docs.langchain.com/langsmith/cron-jobs",
+   "checked_on": "2026-12-05",
+   "confidence": "docs"
+  }
+ ],
+ "equivalences": [
+  {
+   "id": 129,
+   "from_platform": "deep-agents",
+   "from_feature": "a2a",
+   "to_platform": "claude-managed-agents",
+   "answer_kind": "native",
+   "to_feature": "a2a",
+   "standard": null,
+   "addon_id": null,
+   "grade": "unknown",
+   "dims_compared": 0,
+   "dims_total": 2,
+   "same": null,
+   "differs": null,
+   "not_confirmed": "serve\ncall",
+   "takes": "Read the target docs for this feature first; fallbacks below apply meanwhile.",
+   "fallbacks": [
+    {
+     "kind": "none",
+     "what": "Rebuild in the target or lose the feature"
+    }
+   ],
+   "conditions": [
+    {
+     "text": "Cannot be judged from the docs read."
+    }
+   ],
+   "split_merge": null,
+   "source": "https://docs.langchain.com/langsmith/server-a2a\nhttps://platform.claude.com/docs/en/managed-agents/overview",
+   "checked_on": "2026-12-05",
+   "confidence": "inferred",
+   "confidence_note": "Row is derived from the two platform_features rows; no equivalence was tested by running anything.",
+   "variant": "",
+   "to_native_name": null,
+   "to_support": "unknown",
+   "addon_name": null,
+   "addon_vendor": null,
+   "addon_category": null,
+   "addon_attaches": null,
+   "addon_hosting": null,
+   "addon_license": null,
+   "addon_cost_model": null,
+   "addon_docs_url": null
+  },
+  {
+   "id": 131,
+   "from_platform": "deep-agents",
+   "from_feature": "a2a",
+   "to_platform": "google-adk",
+   "answer_kind": "native",
+   "to_feature": "a2a",
+   "standard": null,
+   "addon_id": null,
+   "grade": "unknown",
+   "dims_compared": 0,
+   "dims_total": 2,
+   "same": null,
+   "differs": null,
+   "not_confirmed": "serve\ncall",
+   "takes": null,
+   "fallbacks": [
+    {
+     "kind": "none",
+     "what": "Rebuild in the target or lose the feature"
+    }
+   ],
+   "conditions": [
+    {
+     "text": "Cannot be judged from the docs read."
+    }
+   ],
+   "split_merge": null,
+   "source": "https://docs.langchain.com/langsmith/server-a2a\nhttps://adk.dev/a2a/intro/",
+   "checked_on": "2026-12-05",
+   "confidence": "inferred",
+   "confidence_note": "Row is derived from the two platform_features rows; no equivalence was tested by running anything.",
+   "variant": "",
+   "to_native_name": "A2A server and RemoteA2aAgent",
+   "to_support": "full",
+   "addon_name": null,
+   "addon_vendor": null,
+   "addon_category": null,
+   "addon_attaches": null,
+   "addon_hosting": null,
+   "addon_license": null,
+   "addon_cost_model": null,
+   "addon_docs_url": null
+  },
+  {
+   "id": 44,
+   "from_platform": "deep-agents",
+   "from_feature": "agent_skills",
+   "to_platform": "claude-managed-agents",
+   "answer_kind": "native",
+   "to_feature": "agent_skills",
+   "standard": null,
+   "addon_id": null,
+   "grade": "close",
+   "dims_compared": 2,
+   "dims_total": 4,
+   "same": "skill_md_folders: yes\nversioned_registry: yes",
+   "differs": null,
+   "not_confirmed": "bundled_files\nbundled_scripts",
+   "takes": "bundled_files (not confirmed on target): Keep reference files in a file store or memory store the agent can read.",
+   "fallbacks": [
+    {
+     "kind": "none",
+     "what": "Rebuild: put SKILL.md text in instructions and reference files in a file store"
+    }
+   ],
+   "conditions": [
+    {
+     "text": "Holds if the agent only relies on: skill_md_folders, versioned_registry. Not confirmed either way: bundled_files, bundled_scripts."
+    }
+   ],
+   "split_merge": null,
+   "source": "https://docs.langchain.com/oss/python/deepagents/overview\nhttps://platform.claude.com/docs/en/managed-agents/agent-setup",
+   "checked_on": "2026-12-05",
+   "confidence": "inferred",
+   "confidence_note": "Row is derived from the two platform_features rows; no equivalence was tested by running anything.",
+   "variant": "",
+   "to_native_name": "Skills",
+   "to_support": "full",
+   "addon_name": null,
+   "addon_vendor": null,
+   "addon_category": null,
+   "addon_attaches": null,
+   "addon_hosting": null,
+   "addon_license": null,
+   "addon_cost_model": null,
+   "addon_docs_url": null
+  },
+  {
+   "id": 46,
+   "from_platform": "deep-agents",
+   "from_feature": "agent_skills",
+   "to_platform": "google-adk",
+   "answer_kind": "native",
+   "to_feature": "agent_skills",
+   "standard": null,
+   "addon_id": null,
+   "grade": "close",
+   "dims_compared": 2,
+   "dims_total": 4,
+   "same": "skill_md_folders: yes\nbundled_files: yes",
+   "differs": null,
+   "not_confirmed": "bundled_scripts\nversioned_registry",
+   "takes": "versioned_registry (not confirmed on target): Keep skills in git and sync them on deploy.",
+   "fallbacks": [
+    {
+     "kind": "none",
+     "what": "Rebuild: put SKILL.md text in instructions and reference files in a file store"
+    }
+   ],
+   "conditions": [
+    {
+     "text": "Holds if the agent only relies on: skill_md_folders, bundled_files. Not confirmed either way: bundled_scripts, versioned_registry."
+    }
+   ],
+   "split_merge": "Split: skill folders map natively; the versioned registry (Context Hub style) needs git or another store.",
+   "source": "https://docs.langchain.com/oss/python/deepagents/overview\nhttps://adk.dev/skills/",
+   "checked_on": "2026-12-05",
+   "confidence": "inferred",
+   "confidence_note": "Row is derived from the two platform_features rows; no equivalence was tested by running anything.",
+   "variant": "",
+   "to_native_name": "Skills (SkillToolset)",
+   "to_support": "full",
+   "addon_name": null,
+   "addon_vendor": null,
+   "addon_category": null,
+   "addon_attaches": null,
+   "addon_hosting": null,
+   "addon_license": null,
+   "addon_cost_model": null,
+   "addon_docs_url": null
+  },
+  {
+   "id": 86,
+   "from_platform": "deep-agents",
+   "from_feature": "channels",
+   "to_platform": "claude-managed-agents",
+   "answer_kind": "native",
+   "to_feature": "channels",
+   "standard": null,
+   "addon_id": null,
+   "grade": "unknown",
+   "dims_compared": 0,
+   "dims_total": 4,
+   "same": null,
+   "differs": null,
+   "not_confirmed": "slack\nteams\nemail\nweb",
+   "takes": "Read the target docs for this feature first; fallbacks below apply meanwhile.\nslack (not confirmed on target): Slack adapter that relays messages to the agent API and posts replies.",
+   "fallbacks": [
+    {
+     "via": "MCP or SDK",
+     "kind": "addon",
+     "what": "slack-adapter, teams-adapter"
+    }
+   ],
+   "conditions": [
+    {
+     "text": "Cannot be judged from the docs read."
+    }
+   ],
+   "split_merge": null,
+   "source": "https://docs.langchain.com/langsmith/managed-deep-agents\nhttps://platform.claude.com/docs/en/managed-agents/overview",
+   "checked_on": "2026-12-05",
+   "confidence": "inferred",
+   "confidence_note": "Row is derived from the two platform_features rows; no equivalence was tested by running anything.",
+   "variant": "",
+   "to_native_name": null,
+   "to_support": "unknown",
+   "addon_name": null,
+   "addon_vendor": null,
+   "addon_category": null,
+   "addon_attaches": null,
+   "addon_hosting": null,
+   "addon_license": null,
+   "addon_cost_model": null,
+   "addon_docs_url": null
+  },
+  {
+   "id": 89,
+   "from_platform": "deep-agents",
+   "from_feature": "channels",
+   "to_platform": "google-adk",
+   "answer_kind": "native",
+   "to_feature": "channels",
+   "standard": null,
+   "addon_id": null,
+   "grade": "unknown",
+   "dims_compared": 0,
+   "dims_total": 4,
+   "same": null,
+   "differs": null,
+   "not_confirmed": "slack\nteams\nemail\nweb",
+   "takes": "Read the target docs for this feature first; fallbacks below apply meanwhile.\nslack (not confirmed on target): Slack adapter that relays messages to the agent API and posts replies.",
+   "fallbacks": [
+    {
+     "via": "MCP or SDK",
+     "kind": "addon",
+     "what": "slack-adapter, teams-adapter"
+    }
+   ],
+   "conditions": [
+    {
+     "text": "Cannot be judged from the docs read."
+    }
+   ],
+   "split_merge": null,
+   "source": "https://docs.langchain.com/langsmith/managed-deep-agents\nhttps://adk.dev/",
+   "checked_on": "2026-12-05",
+   "confidence": "inferred",
+   "confidence_note": "Row is derived from the two platform_features rows; no equivalence was tested by running anything.",
+   "variant": "",
+   "to_native_name": null,
+   "to_support": "unknown",
+   "addon_name": null,
+   "addon_vendor": null,
+   "addon_category": null,
+   "addon_attaches": null,
+   "addon_hosting": null,
+   "addon_license": null,
+   "addon_cost_model": null,
+   "addon_docs_url": null
+  },
+  {
+   "id": 16,
+   "from_platform": "deep-agents",
+   "from_feature": "custom_code_tools",
+   "to_platform": "claude-managed-agents",
+   "answer_kind": "native",
+   "to_feature": "custom_code_tools",
+   "standard": null,
+   "addon_id": null,
+   "grade": "close",
+   "dims_compared": 2,
+   "dims_total": 4,
+   "same": "define_in_code: yes\napproval_gate: yes",
+   "differs": null,
+   "not_confirmed": "runs_in_agent_process\nhosted_execution",
+   "takes": "runs_in_agent_process (not confirmed on target): Run the code as a separate MCP server process.",
+   "fallbacks": [
+    {
+     "kind": "standard",
+     "what": "MCP: wrap the code as an MCP server",
+     "available": "yes"
+    }
+   ],
+   "conditions": [
+    {
+     "text": "Holds if the agent only relies on: define_in_code, approval_gate. Not confirmed either way: runs_in_agent_process, hosted_execution."
+    }
+   ],
+   "split_merge": null,
+   "source": "https://docs.langchain.com/oss/python/deepagents/overview\nhttps://platform.claude.com/docs/en/managed-agents/agent-setup",
+   "checked_on": "2026-12-05",
+   "confidence": "inferred",
+   "confidence_note": "Row is derived from the two platform_features rows; no equivalence was tested by running anything.",
+   "variant": "",
+   "to_native_name": "custom tools in agent tools",
+   "to_support": "full",
+   "addon_name": null,
+   "addon_vendor": null,
+   "addon_category": null,
+   "addon_attaches": null,
+   "addon_hosting": null,
+   "addon_license": null,
+   "addon_cost_model": null,
+   "addon_docs_url": null
+  },
+  {
+   "id": 18,
+   "from_platform": "deep-agents",
+   "from_feature": "custom_code_tools",
+   "to_platform": "google-adk",
+   "answer_kind": "native",
+   "to_feature": "custom_code_tools",
+   "standard": null,
+   "addon_id": null,
+   "grade": "close",
+   "dims_compared": 3,
+   "dims_total": 4,
+   "same": "define_in_code: yes\nruns_in_agent_process: yes\nhosted_execution: no",
+   "differs": null,
+   "not_confirmed": "approval_gate",
+   "takes": "approval_gate (not confirmed on target): Add an approval rule or hook on the target.",
+   "fallbacks": [
+    {
+     "kind": "standard",
+     "what": "MCP: wrap the code as an MCP server",
+     "available": "yes"
+    }
+   ],
+   "conditions": [
+    {
+     "text": "Holds if the agent only relies on: define_in_code, runs_in_agent_process, hosted_execution. Not confirmed either way: approval_gate."
+    }
+   ],
+   "split_merge": null,
+   "source": "https://docs.langchain.com/oss/python/deepagents/overview\nhttps://adk.dev/",
+   "checked_on": "2026-12-05",
+   "confidence": "inferred",
+   "confidence_note": "Row is derived from the two platform_features rows; no equivalence was tested by running anything.",
+   "variant": "",
+   "to_native_name": "Function tools, OpenAPI tools",
+   "to_support": "full",
+   "addon_name": null,
+   "addon_vendor": null,
+   "addon_category": null,
+   "addon_attaches": null,
+   "addon_hosting": null,
+   "addon_license": null,
+   "addon_cost_model": null,
+   "addon_docs_url": null
+  },
+  {
+   "id": 2,
+   "from_platform": "deep-agents",
+   "from_feature": "helpers",
+   "to_platform": "claude-managed-agents",
+   "answer_kind": "native",
+   "to_feature": "helpers",
+   "standard": null,
+   "addon_id": null,
+   "grade": "close",
+   "dims_compared": 5,
+   "dims_total": 6,
+   "same": "background: yes\nown_model: yes\nown_tools: yes\nparallel: yes",
+   "differs": "shares_parent_context: source optional, target no",
+   "not_confirmed": "blocking",
+   "takes": "blocking (not confirmed on target): Wait for the helper result inside the parent loop.",
+   "fallbacks": [
+    {
+     "kind": "none",
+     "what": "Rebuild in the target or lose the feature"
+    }
+   ],
+   "conditions": [
+    {
+     "text": "Holds if the agent only relies on: background, own_model, own_tools, parallel. Fails or degrades if it relies on: shares_parent_context. Not confirmed either way: blocking."
+    }
+   ],
+   "split_merge": null,
+   "source": "https://docs.langchain.com/oss/python/deepagents/subagents\nhttps://platform.claude.com/docs/en/managed-agents/multiagent-orchestration",
+   "checked_on": "2026-12-05",
+   "confidence": "inferred",
+   "confidence_note": "Row is derived from the two platform_features rows; no equivalence was tested by running anything.",
+   "variant": "",
+   "to_native_name": "multiagent: subagents and dynamic workflows",
+   "to_support": "full",
+   "addon_name": null,
+   "addon_vendor": null,
+   "addon_category": null,
+   "addon_attaches": null,
+   "addon_hosting": null,
+   "addon_license": null,
+   "addon_cost_model": null,
+   "addon_docs_url": null
+  },
+  {
+   "id": 4,
+   "from_platform": "deep-agents",
+   "from_feature": "helpers",
+   "to_platform": "google-adk",
+   "answer_kind": "native",
+   "to_feature": "helpers",
+   "standard": null,
+   "addon_id": null,
+   "grade": "close",
+   "dims_compared": 3,
+   "dims_total": 6,
+   "same": "own_model: yes\nparallel: yes",
+   "differs": "shares_parent_context: source optional, target yes",
+   "not_confirmed": "background\nblocking\nown_tools",
+   "takes": "background (not confirmed on target): Run the helper as its own job or A2A task and poll it (a workflow engine such as Temporal, Inngest or Trigger.dev can hold the job).\nblocking (not confirmed on target): Wait for the helper result inside the parent loop.\nown_tools (not confirmed on target): Give the helper its own agent definition and tool list.",
+   "fallbacks": [
+    {
+     "kind": "standard",
+     "what": "A2A: run the helper as a separate agent and call it over A2A"
+    }
+   ],
+   "conditions": [
+    {
+     "text": "Holds if the agent only relies on: own_model, parallel. Fails or degrades if it relies on: shares_parent_context. Not confirmed either way: background, blocking, own_tools."
+    }
+   ],
+   "split_merge": "Split: the source has two modes (blocking task call and background start/check/cancel). The target documents neither clearly; the background mode becomes a separate job or A2A task.",
+   "source": "https://docs.langchain.com/oss/python/deepagents/subagents\nhttps://adk.dev/workflows/",
+   "checked_on": "2026-12-05",
+   "confidence": "inferred",
+   "confidence_note": "Row is derived from the two platform_features rows; no equivalence was tested by running anything.",
+   "variant": "",
+   "to_native_name": "sub_agents, AgentTool, workflow agents",
+   "to_support": "full",
+   "addon_name": null,
+   "addon_vendor": null,
+   "addon_category": null,
+   "addon_attaches": null,
+   "addon_hosting": null,
+   "addon_license": null,
+   "addon_cost_model": null,
+   "addon_docs_url": null
+  },
+  {
+   "id": 157,
+   "from_platform": "deep-agents",
+   "from_feature": "instructions",
+   "to_platform": "claude-managed-agents",
+   "answer_kind": "native",
+   "to_feature": "instructions",
+   "standard": null,
+   "addon_id": null,
+   "grade": "unknown",
+   "dims_compared": 1,
+   "dims_total": 3,
+   "same": "system_prompt: yes",
+   "differs": null,
+   "not_confirmed": "instruction_files\nlayered_scopes",
+   "takes": "instruction_files (not confirmed on target): Load the file text into the system prompt at build time.",
+   "fallbacks": [
+    {
+     "kind": "none",
+     "what": "Rebuild in the target or lose the feature"
+    }
+   ],
+   "conditions": [
+    {
+     "text": "Cannot be judged from the docs read."
+    }
+   ],
+   "split_merge": null,
+   "source": "https://docs.langchain.com/oss/python/deepagents/overview\nhttps://platform.claude.com/docs/en/managed-agents/agent-setup",
+   "checked_on": "2026-12-05",
+   "confidence": "inferred",
+   "confidence_note": "Row is derived from the two platform_features rows; no equivalence was tested by running anything.",
+   "variant": "",
+   "to_native_name": "system field on a versioned agent",
+   "to_support": "full",
+   "addon_name": null,
+   "addon_vendor": null,
+   "addon_category": null,
+   "addon_attaches": null,
+   "addon_hosting": null,
+   "addon_license": null,
+   "addon_cost_model": null,
+   "addon_docs_url": null
+  },
+  {
+   "id": 159,
+   "from_platform": "deep-agents",
+   "from_feature": "instructions",
+   "to_platform": "google-adk",
+   "answer_kind": "native",
+   "to_feature": "instructions",
+   "standard": null,
+   "addon_id": null,
+   "grade": "unknown",
+   "dims_compared": 0,
+   "dims_total": 3,
+   "same": null,
+   "differs": null,
+   "not_confirmed": "system_prompt\ninstruction_files\nlayered_scopes",
+   "takes": "Read the target docs for this feature first; fallbacks below apply meanwhile.\nsystem_prompt (not confirmed on target): Not expected to be missing.\ninstruction_files (not confirmed on target): Load the file text into the system prompt at build time.",
+   "fallbacks": [
+    {
+     "kind": "none",
+     "what": "Rebuild in the target or lose the feature"
+    }
+   ],
+   "conditions": [
+    {
+     "text": "Cannot be judged from the docs read."
+    }
+   ],
+   "split_merge": null,
+   "source": "https://docs.langchain.com/oss/python/deepagents/overview\nhttps://adk.dev/",
+   "checked_on": "2026-12-05",
+   "confidence": "inferred",
+   "confidence_note": "Row is derived from the two platform_features rows; no equivalence was tested by running anything.",
+   "variant": "",
+   "to_native_name": null,
+   "to_support": "unknown",
+   "addon_name": null,
+   "addon_vendor": null,
+   "addon_category": null,
+   "addon_attaches": null,
+   "addon_hosting": null,
+   "addon_license": null,
+   "addon_cost_model": null,
+   "addon_docs_url": null
+  },
+  {
+   "id": 30,
+   "from_platform": "deep-agents",
+   "from_feature": "mcp_client",
+   "to_platform": "claude-managed-agents",
+   "answer_kind": "native",
+   "to_feature": "mcp_client",
+   "standard": null,
+   "addon_id": null,
+   "grade": "unknown",
+   "dims_compared": 0,
+   "dims_total": 3,
+   "same": null,
+   "differs": null,
+   "not_confirmed": "stdio\nremote_http\noauth",
+   "takes": null,
+   "fallbacks": [
+    {
+     "kind": "none",
+     "what": "Rebuild in the target or lose the feature"
+    }
+   ],
+   "conditions": [
+    {
+     "text": "Cannot be judged from the docs read."
+    }
+   ],
+   "split_merge": null,
+   "source": "https://docs.langchain.com/oss/python/deepagents/overview\nhttps://platform.claude.com/docs/en/managed-agents/multiagent-orchestration",
+   "checked_on": "2026-12-05",
+   "confidence": "inferred",
+   "confidence_note": "Row is derived from the two platform_features rows; no equivalence was tested by running anything.",
+   "variant": "",
+   "to_native_name": "mcp_servers, vault credentials",
+   "to_support": "full",
+   "addon_name": null,
+   "addon_vendor": null,
+   "addon_category": null,
+   "addon_attaches": null,
+   "addon_hosting": null,
+   "addon_license": null,
+   "addon_cost_model": null,
+   "addon_docs_url": null
+  },
+  {
+   "id": 32,
+   "from_platform": "deep-agents",
+   "from_feature": "mcp_client",
+   "to_platform": "google-adk",
+   "answer_kind": "native",
+   "to_feature": "mcp_client",
+   "standard": null,
+   "addon_id": null,
+   "grade": "unknown",
+   "dims_compared": 0,
+   "dims_total": 3,
+   "same": null,
+   "differs": null,
+   "not_confirmed": "stdio\nremote_http\noauth",
+   "takes": null,
+   "fallbacks": [
+    {
+     "kind": "none",
+     "what": "Rebuild in the target or lose the feature"
+    }
+   ],
+   "conditions": [
+    {
+     "text": "Cannot be judged from the docs read."
+    }
+   ],
+   "split_merge": null,
+   "source": "https://docs.langchain.com/oss/python/deepagents/overview\nhttps://adk.dev/tools-custom/mcp-tools/",
+   "checked_on": "2026-12-05",
+   "confidence": "inferred",
+   "confidence_note": "Row is derived from the two platform_features rows; no equivalence was tested by running anything.",
+   "variant": "",
+   "to_native_name": "McpToolset",
+   "to_support": "full",
+   "addon_name": null,
+   "addon_vendor": null,
+   "addon_category": null,
+   "addon_attaches": null,
+   "addon_hosting": null,
+   "addon_license": null,
+   "addon_cost_model": null,
+   "addon_docs_url": null
+  },
+  {
+   "id": 58,
+   "from_platform": "deep-agents",
+   "from_feature": "memory",
+   "to_platform": "claude-managed-agents",
+   "answer_kind": "native",
+   "to_feature": "memory",
+   "standard": null,
+   "addon_id": null,
+   "grade": "close",
+   "dims_compared": 4,
+   "dims_total": 5,
+   "same": "scope_person: yes\nscope_agent: yes\nscope_org: yes",
+   "differs": "scope_conversation: source yes, target no",
+   "not_confirmed": "scope_team",
+   "takes": "scope_conversation: Keep thread state in the platform session or checkpointer.",
+   "fallbacks": [
+    {
+     "via": "MCP or SDK",
+     "kind": "addon",
+     "what": "basic-memory, hindsight, mem0, letta, zep"
+    }
+   ],
+   "conditions": [
+    {
+     "text": "Holds if the agent only relies on: scope_person, scope_agent, scope_org. Fails or degrades if it relies on: scope_conversation. Not confirmed either way: scope_team."
+    }
+   ],
+   "split_merge": "Two scopes (agent-wide, per-person) map to two stores or namespaces on the target.",
+   "source": "https://docs.langchain.com/oss/python/deepagents/memory\nhttps://platform.claude.com/docs/en/managed-agents/memory",
+   "checked_on": "2026-12-05",
+   "confidence": "inferred",
+   "confidence_note": "Row is derived from the two platform_features rows; no equivalence was tested by running anything.",
+   "variant": "",
+   "to_native_name": "Memory stores",
+   "to_support": "full",
+   "addon_name": null,
+   "addon_vendor": null,
+   "addon_category": null,
+   "addon_attaches": null,
+   "addon_hosting": null,
+   "addon_license": null,
+   "addon_cost_model": null,
+   "addon_docs_url": null
+  },
+  {
+   "id": 60,
+   "from_platform": "deep-agents",
+   "from_feature": "memory",
+   "to_platform": "google-adk",
+   "answer_kind": "native",
+   "to_feature": "memory",
+   "standard": null,
+   "addon_id": null,
+   "grade": "partial",
+   "dims_compared": 3,
+   "dims_total": 5,
+   "same": "scope_person: yes\nscope_agent: yes",
+   "differs": "scope_conversation: source yes, target no",
+   "not_confirmed": "scope_team\nscope_org",
+   "takes": "scope_conversation: Keep thread state in the platform session or checkpointer.\nscope_org (not confirmed on target): Attach a memory addon keyed by organization, read-only for most agents.",
+   "fallbacks": [
+    {
+     "via": "MCP or SDK",
+     "kind": "addon",
+     "what": "basic-memory, hindsight, mem0, letta, zep"
+    }
+   ],
+   "conditions": [
+    {
+     "text": "Holds if the agent only relies on: scope_person, scope_agent. Fails or degrades if it relies on: scope_conversation. Not confirmed either way: scope_team, scope_org."
+    }
+   ],
+   "split_merge": "Two scopes (agent-wide, per-person) map to two stores or namespaces on the target.",
+   "source": "https://docs.langchain.com/oss/python/deepagents/memory\nhttps://adk.dev/sessions/memory/",
+   "checked_on": "2026-12-05",
+   "confidence": "inferred",
+   "confidence_note": "Row is derived from the two platform_features rows; no equivalence was tested by running anything.",
+   "variant": "",
+   "to_native_name": "MemoryService (InMemory, Memory Bank, RAG)",
+   "to_support": "full",
+   "addon_name": null,
+   "addon_vendor": null,
+   "addon_category": null,
+   "addon_attaches": null,
+   "addon_hosting": null,
+   "addon_license": null,
+   "addon_cost_model": null,
+   "addon_docs_url": null
+  },
+  {
+   "id": 115,
+   "from_platform": "deep-agents",
+   "from_feature": "model_choice",
+   "to_platform": "claude-managed-agents",
+   "answer_kind": "native",
+   "to_feature": "model_choice",
+   "standard": null,
+   "addon_id": null,
+   "grade": "partial",
+   "dims_compared": 2,
+   "dims_total": 2,
+   "same": "per_role_model: yes",
+   "differs": "multi_provider: source yes, target no",
+   "not_confirmed": null,
+   "takes": "multi_provider: Route through a model gateway, or run the other provider as an A2A agent.",
+   "fallbacks": [
+    {
+     "kind": "none",
+     "what": "Rebuild in the target or lose the feature"
+    }
+   ],
+   "conditions": [
+    {
+     "text": "Holds if the agent only relies on: per_role_model. Fails or degrades if it relies on: multi_provider."
+    }
+   ],
+   "split_merge": null,
+   "source": "https://docs.langchain.com/oss/python/deepagents/subagents\nhttps://platform.claude.com/docs/en/managed-agents/agent-setup",
+   "checked_on": "2026-12-05",
+   "confidence": "docs",
+   "confidence_note": "Row is derived from the two platform_features rows; no equivalence was tested by running anything.",
+   "variant": "",
+   "to_native_name": "model on each agent; session override",
+   "to_support": "full",
+   "addon_name": null,
+   "addon_vendor": null,
+   "addon_category": null,
+   "addon_attaches": null,
+   "addon_hosting": null,
+   "addon_license": null,
+   "addon_cost_model": null,
+   "addon_docs_url": null
+  },
+  {
+   "id": 117,
+   "from_platform": "deep-agents",
+   "from_feature": "model_choice",
+   "to_platform": "google-adk",
+   "answer_kind": "native",
+   "to_feature": "model_choice",
+   "standard": null,
+   "addon_id": null,
+   "grade": "exact",
+   "dims_compared": 2,
+   "dims_total": 2,
+   "same": "per_role_model: yes\nmulti_provider: yes",
+   "differs": null,
+   "not_confirmed": null,
+   "takes": null,
+   "fallbacks": [
+    {
+     "kind": "none",
+     "what": "Rebuild in the target or lose the feature"
+    }
+   ],
+   "conditions": [
+    {
+     "text": "Holds if the agent only relies on: per_role_model, multi_provider."
+    }
+   ],
+   "split_merge": null,
+   "source": "https://docs.langchain.com/oss/python/deepagents/subagents\nhttps://adk.dev/",
+   "checked_on": "2026-12-05",
+   "confidence": "docs",
+   "confidence_note": "Row is derived from the two platform_features rows; no equivalence was tested by running anything.",
+   "variant": "",
+   "to_native_name": "Models for Agents",
+   "to_support": "full",
+   "addon_name": null,
+   "addon_vendor": null,
+   "addon_category": null,
+   "addon_attaches": null,
+   "addon_hosting": null,
+   "addon_license": null,
+   "addon_cost_model": null,
+   "addon_docs_url": null
+  },
+  {
+   "id": 101,
+   "from_platform": "deep-agents",
+   "from_feature": "sandbox_code_execution",
+   "to_platform": "claude-managed-agents",
+   "answer_kind": "native",
+   "to_feature": "sandbox_code_execution",
+   "standard": null,
+   "addon_id": null,
+   "grade": "close",
+   "dims_compared": 2,
+   "dims_total": 4,
+   "same": "isolated_sandbox: yes\nshell: yes",
+   "differs": null,
+   "not_confirmed": "persistent_filesystem\nnetwork_control",
+   "takes": null,
+   "fallbacks": [
+    {
+     "via": "MCP or SDK",
+     "kind": "addon",
+     "what": "e2b, daytona, modal, docker"
+    }
+   ],
+   "conditions": [
+    {
+     "text": "Holds if the agent only relies on: isolated_sandbox, shell. Not confirmed either way: persistent_filesystem, network_control."
+    }
+   ],
+   "split_merge": null,
+   "source": "https://docs.langchain.com/oss/python/deepagents/overview\nhttps://platform.claude.com/docs/en/managed-agents/overview",
+   "checked_on": "2026-12-05",
+   "confidence": "inferred",
+   "confidence_note": "Row is derived from the two platform_features rows; no equivalence was tested by running anything.",
+   "variant": "",
+   "to_native_name": "Environments (cloud sandbox or self-hosted)",
+   "to_support": "full",
+   "addon_name": null,
+   "addon_vendor": null,
+   "addon_category": null,
+   "addon_attaches": null,
+   "addon_hosting": null,
+   "addon_license": null,
+   "addon_cost_model": null,
+   "addon_docs_url": null
+  },
+  {
+   "id": 103,
+   "from_platform": "deep-agents",
+   "from_feature": "sandbox_code_execution",
+   "to_platform": "google-adk",
+   "answer_kind": "native",
+   "to_feature": "sandbox_code_execution",
+   "standard": null,
+   "addon_id": null,
+   "grade": "unknown",
+   "dims_compared": 0,
+   "dims_total": 4,
+   "same": null,
+   "differs": null,
+   "not_confirmed": "isolated_sandbox\nshell\npersistent_filesystem\nnetwork_control",
+   "takes": "Read the target docs for this feature first; fallbacks below apply meanwhile.\nisolated_sandbox (not confirmed on target): Attach a sandbox addon (E2B, Daytona, Modal, Docker) by MCP or SDK.\nshell (not confirmed on target): Attach a sandbox addon with shell access.",
+   "fallbacks": [
+    {
+     "via": "MCP or SDK",
+     "kind": "addon",
+     "what": "e2b, daytona, modal, docker"
+    }
+   ],
+   "conditions": [
+    {
+     "text": "Cannot be judged from the docs read."
+    }
+   ],
+   "split_merge": null,
+   "source": "https://docs.langchain.com/oss/python/deepagents/overview\nhttps://adk.dev/",
+   "checked_on": "2026-12-05",
+   "confidence": "inferred",
+   "confidence_note": "Row is derived from the two platform_features rows; no equivalence was tested by running anything.",
+   "variant": "",
+   "to_native_name": null,
+   "to_support": "unknown",
+   "addon_name": null,
+   "addon_vendor": null,
+   "addon_category": null,
+   "addon_attaches": null,
+   "addon_hosting": null,
+   "addon_license": null,
+   "addon_cost_model": null,
+   "addon_docs_url": null
+  },
+  {
+   "id": 72,
+   "from_platform": "deep-agents",
+   "from_feature": "schedules_background",
+   "to_platform": "claude-managed-agents",
+   "answer_kind": "native",
+   "to_feature": "schedules_background",
+   "standard": null,
+   "addon_id": null,
+   "grade": "close",
+   "dims_compared": 2,
+   "dims_total": 4,
+   "same": "cron: yes\nsurvives_without_session: yes",
+   "differs": null,
+   "not_confirmed": "event_triggers\nself_scheduling",
+   "takes": null,
+   "fallbacks": [
+    {
+     "via": "MCP or SDK",
+     "kind": "addon",
+     "what": "temporal, inngest, trigger-dev"
+    }
+   ],
+   "conditions": [
+    {
+     "text": "Holds if the agent only relies on: cron, survives_without_session. Not confirmed either way: event_triggers, self_scheduling."
+    }
+   ],
+   "split_merge": "Split: fixed cron stays native on the target; agent-set check-ins need a scheduler tool added.",
+   "source": "https://docs.langchain.com/oss/python/deepagents/memory\nhttps://platform.claude.com/docs/en/managed-agents/scheduled-deployments",
+   "checked_on": "2026-12-05",
+   "confidence": "inferred",
+   "confidence_note": "Row is derived from the two platform_features rows; no equivalence was tested by running anything.",
+   "variant": "",
+   "to_native_name": "Scheduled deployments",
+   "to_support": "full",
+   "addon_name": null,
+   "addon_vendor": null,
+   "addon_category": null,
+   "addon_attaches": null,
+   "addon_hosting": null,
+   "addon_license": null,
+   "addon_cost_model": null,
+   "addon_docs_url": null
+  },
+  {
+   "id": 74,
+   "from_platform": "deep-agents",
+   "from_feature": "schedules_background",
+   "to_platform": "google-adk",
+   "answer_kind": "native",
+   "to_feature": "schedules_background",
+   "standard": null,
+   "addon_id": null,
+   "grade": "unknown",
+   "dims_compared": 0,
+   "dims_total": 4,
+   "same": null,
+   "differs": null,
+   "not_confirmed": "cron\nevent_triggers\nsurvives_without_session\nself_scheduling",
+   "takes": "Read the target docs for this feature first; fallbacks below apply meanwhile.\ncron (not confirmed on target): Use an external scheduler (Temporal, Inngest, Trigger.dev or cloud cron) that calls the agent API.\nsurvives_without_session (not confirmed on target): Run the schedule on a hosted scheduler instead of a laptop session.",
+   "fallbacks": [
+    {
+     "via": "MCP or SDK",
+     "kind": "addon",
+     "what": "temporal, inngest, trigger-dev"
+    }
+   ],
+   "conditions": [
+    {
+     "text": "Cannot be judged from the docs read."
+    }
+   ],
+   "split_merge": "Split: fixed cron stays native on the target; agent-set check-ins need a scheduler tool added.",
+   "source": "https://docs.langchain.com/oss/python/deepagents/memory\nhttps://adk.dev/",
+   "checked_on": "2026-12-05",
+   "confidence": "inferred",
+   "confidence_note": "Row is derived from the two platform_features rows; no equivalence was tested by running anything.",
+   "variant": "",
+   "to_native_name": null,
+   "to_support": "unknown",
+   "addon_name": null,
+   "addon_vendor": null,
+   "addon_category": null,
+   "addon_attaches": null,
+   "addon_hosting": null,
+   "addon_license": null,
+   "addon_cost_model": null,
+   "addon_docs_url": null
+  },
+  {
+   "id": 143,
+   "from_platform": "deep-agents",
+   "from_feature": "tracing_evaluation",
+   "to_platform": "claude-managed-agents",
+   "answer_kind": "native",
+   "to_feature": "tracing_evaluation",
+   "standard": null,
+   "addon_id": null,
+   "grade": "unknown",
+   "dims_compared": 0,
+   "dims_total": 3,
+   "same": null,
+   "differs": null,
+   "not_confirmed": "tracing\notel_export\nbuilt_in_eval",
+   "takes": null,
+   "fallbacks": [
+    {
+     "via": "MCP or SDK",
+     "kind": "addon",
+     "what": "langfuse, arize-phoenix, braintrust, langsmith"
+    }
+   ],
+   "conditions": [
+    {
+     "text": "Cannot be judged from the docs read."
+    }
+   ],
+   "split_merge": null,
+   "source": "https://docs.langchain.com/oss/python/deepagents/overview\nhttps://platform.claude.com/docs/en/managed-agents/overview",
+   "checked_on": "2026-12-05",
+   "confidence": "inferred",
+   "confidence_note": "Row is derived from the two platform_features rows; no equivalence was tested by running anything.",
+   "variant": "",
+   "to_native_name": "Session event stream, usage inspection, outcomes",
+   "to_support": "partial",
+   "addon_name": null,
+   "addon_vendor": null,
+   "addon_category": null,
+   "addon_attaches": null,
+   "addon_hosting": null,
+   "addon_license": null,
+   "addon_cost_model": null,
+   "addon_docs_url": null
+  },
+  {
+   "id": 145,
+   "from_platform": "deep-agents",
+   "from_feature": "tracing_evaluation",
+   "to_platform": "google-adk",
+   "answer_kind": "native",
+   "to_feature": "tracing_evaluation",
+   "standard": null,
+   "addon_id": null,
+   "grade": "unknown",
+   "dims_compared": 0,
+   "dims_total": 3,
+   "same": null,
+   "differs": null,
+   "not_confirmed": "tracing\notel_export\nbuilt_in_eval",
+   "takes": null,
+   "fallbacks": [
+    {
+     "via": "MCP or SDK",
+     "kind": "addon",
+     "what": "langfuse, arize-phoenix, braintrust, langsmith"
+    }
+   ],
+   "conditions": [
+    {
+     "text": "Cannot be judged from the docs read."
+    }
+   ],
+   "split_merge": null,
+   "source": "https://docs.langchain.com/oss/python/deepagents/overview\nhttps://adk.dev/observability/traces/",
+   "checked_on": "2026-12-05",
+   "confidence": "inferred",
+   "confidence_note": "Row is derived from the two platform_features rows; no equivalence was tested by running anything.",
+   "variant": "",
+   "to_native_name": "OpenTelemetry traces; adk eval",
+   "to_support": "full",
+   "addon_name": null,
+   "addon_vendor": null,
+   "addon_category": null,
+   "addon_attaches": null,
+   "addon_hosting": null,
+   "addon_license": null,
+   "addon_cost_model": null,
+   "addon_docs_url": null
+  }
+ ]
+}

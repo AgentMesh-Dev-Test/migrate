@@ -1,0 +1,77 @@
+{
+  "format": "agent-descriptor-v1",
+  "agent_version": "0.1.0",
+  "name": "Migrate",
+  "summary": "Reads an agent's composition and says what each part bound to its platform would become on the platforms you name, from AgentMesh's equivalence map.",
+  "does": "Migrate reads an agent's composition (the composition.json an Inspect report comes with, written to the Agent Composition standard) and, for each platform you name, says what each part of the agent that is bound to a harness would become there, from AgentMesh's equivalence map: whether it moves as it is, and where it does not, how close the answer is, what is the same, what differs, what closing the gap takes, the conditions it checked against the composition and the add-ons that could fill it. Every answer carries its source, the date it was checked and how sure it is. Parts the map does not know, and answers the map's docs do not settle, are listed as such, never as gaps. Rules read the map; a model writes only a short plain summary of each destination, from the counts and the map's own words. It changes nothing and converts nothing.",
+  "offerings": [
+    {
+      "id": "migrate-assess",
+      "name": "Assess a move",
+      "does": "Assesses a move of one agent, from its composition, to one or more platforms: for each part bound to a harness, what it becomes on each destination, how close, what differs and what it takes, with the add-on options and every answer's source and date, and hands back the assessment and a short Markdown copy of it. It changes nothing.",
+      "inputs": [
+        {
+          "name": "composition",
+          "kind": "application/json",
+          "required": true,
+          "given_by": "either",
+          "about": "The agent's Agent Composition, the composition.json an Inspect report comes with (attached, or its JSON in the message)."
+        },
+        {
+          "name": "destinations",
+          "kind": "text",
+          "required": true,
+          "given_by": "either",
+          "about": "The platforms to assess a move to, by their ids in the equivalence map, separated by commas, such as claude-managed-agents, google-adk."
+        }
+      ],
+      "outputs": [
+        {
+          "name": "assessment",
+          "kind": "application/vnd.agentmesh.migration-assessment+json",
+          "when": "per_task",
+          "about": "The assessment in the migration-assessment-v1 format: for each destination, the counts of what moves as it is and how the bound parts come out (exact, close, partial, workaround, not known, not in the map, gap), and for each bound part the chosen answer, its grade, what differs, what it takes, the conditions it checked and how each came out, the add-on options, and each answer's source, check date and confidence; and a short plain summary of each destination, with whether the model or a rule wrote it."
+        },
+        {
+          "name": "assessment-md",
+          "kind": "text/markdown",
+          "when": "per_task",
+          "presentation": "document",
+          "about": "The same assessment, short, for a person to read: each destination's counts and summary and one line for each kind of part."
+        }
+      ],
+      "how": {
+        "control": "script",
+        "intelligence": "called",
+        "cost": "metered",
+        "contract": "full"
+      },
+      "example": {
+        "inputs": {
+          "composition": "composition.json from an Inspect report on langchain-ai/design-agent",
+          "destinations": "claude-managed-agents, google-adk"
+        },
+        "good_result": "For each destination, counts of what moves as it is and how the 40 bound parts come out, with what differs and what it takes for each kind of part, and what the map does not know listed as such."
+      }
+    }
+  ],
+  "refusals": "Converting, moving or rebuilding the agent anywhere, because Migrate only assesses; it says so and assesses without changing anything.\nSaying whether to move, or which destination is better, because that decision is the reader's; it gives the counts and the answers and still delivers the assessment.\nA composition that is not JSON, or has no list of parts, or has a part with no id or no kind, because there is nothing it can read; it says what is wrong and assesses nothing.\nA composition larger than 8 MB, because it reads no more than that; it says so and assesses nothing.\nMore than 6 destinations in one request, because each one is a call of the model; it says so and assesses nothing.\nA destination that is not a platform of the equivalence map; it names it and the platforms the map has, and assesses the others.\nAsking for more than 30 assessments in a day as one asker, or after 300 have started that day, because each asks a model for its summaries and the day is bounded; it says when to try again, and assesses nothing.\nGuessing an answer the map does not have, because a guess read as the map's word would mislead; the part is listed as not in the map, or the answer as not known.",
+  "records": [
+    {
+      "name": "the signed job manifest of each delivery",
+      "when": "per_task"
+    }
+  ],
+  "systems": [
+    {
+      "name": "equivalence-map",
+      "access": "read",
+      "needs": "To read AgentMesh's equivalence map from the catalog, one GET of its map for the platforms the composition is bound to and the destinations, which changes nothing."
+    },
+    {
+      "name": "text-reasoning",
+      "access": "trigger",
+      "needs": "To write a short plain summary of each destination from its counts and the map's own words; nothing from the composition reaches it."
+    }
+  ]
+}

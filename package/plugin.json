@@ -1,0 +1,44 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "migrate",
+  "version": "0.1.0",
+  "description": "Migrate reads an agent's composition (the composition.json an Inspect report comes with, written to the Agent Composition standard) and, for each platform you name, says what each part of the agent that is bound to a harness would become there, from AgentMesh's equivalence map: whether it moves as it is, and where it does not, how close the answer is, what is the same, what differs, what closing the gap takes, the conditions it checked against the composition and the add-ons that could fill it. Every answer carries its source, the date it was checked and how sure it is. Parts the map does not know, and answers the map's docs do not settle, are listed as such, never as gaps. Rules read the map; a model writes only a short plain summary of each destination, from the counts and the map's own words. It changes nothing and converts nothing.",
+  "author": {
+    "name": "Agent Builder"
+  },
+  "keywords": [
+    "built-agent",
+    "draft",
+    "migrate-assess"
+  ],
+  "extensions": {
+    "net.agentdoc.package": {
+      "build": {
+        "skills": {
+          "migrate-assess": {
+            "scripts": [
+              "scripts/migrate-assess.mjs",
+              "scripts/assess.mjs",
+              "scripts/lookup.mjs",
+              "scripts/request.mjs",
+              "scripts/map-reader.mjs",
+              "scripts/summary.mjs",
+              "scripts/limits.mjs",
+              "scripts/model-caller.mjs"
+            ]
+          }
+        }
+      },
+      "descriptor": {
+        "path": "agent-descriptor.json",
+        "sha256": "204b04c101bd2d87bbc48ce26ae477bd4dcc962cd6b30ffd3cb4df8e766a564d"
+      },
+      "runtime_requirements": {
+        "path": "agent-runtime-requirements.json",
+        "sha256": "4c1c302c2d02063234ce81839834b6b558857205ab88dc57f881aa8d2848ce5b"
+      },
+      "built": true,
+      "draft": true
+    }
+  }
+}

@@ -1,0 +1,11 @@
+# Migrate: build record
+
+## 0.1.0 (2026-12-05)
+
+The owner, Jeff Schneider, approved Migrate on 2026-12-05, through the coordinator: a new agent whose only offering is assess, built from the Agent Composition standard and AgentMesh's equivalence map (catalog migration 061, AgentMesh PR 1209). He said going through the Agent SDLC is not required: the harness (Claude Code) wrote the spec (spec.md), the tests and the scripts in this repository, in Inspect's layout (package/ and source/), as `.mjs` for node 22 with no dependency outside node and no Python.
+
+- **Handle and price:** migrate.platform@agentmesh.ai and free, as Inspect's (the deploy ticket gives an agent filed as the platform's own address its name from the package, `<name>.platform@agentmesh.ai`; the package's price is free).
+- **The model:** the install's four model settings through the shared model caller (model-caller.mjs, Inspect's, byte for byte), the same model Inspect uses on dev; never Opus. One call for each destination, for a short summary, from counts and the map's own words.
+- **The map:** one GET of the catalog's /equivalence/map.json at EQUIVALENCE_API (bound in AgentMesh's env/dev.json and on the dev fleet host's /opt/fleet/env/dev.json). Prod has no binding.
+- **Tests:** `node --test test/*.test.mjs`. lookup.test.mjs (the lookup and the condition check against a fixture map; a bound part with no match; a part with no platform feature, listed as not in the map; unknown as not known; add-ons; standard) and assess.test.mjs (the Design agent's composition, test/fixtures/design-agent.composition.json, against a map of Claude Managed Agents and Google ADK made from the research seed of 2026-12-05, test/fixtures/map.seed-2026-12-05.json; the summary's checks; the request; whole runs with a fake map).
+- **Packed** with the Common Agent packer (@common-agent/package 0.2.0) from source/ into package/.
