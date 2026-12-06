@@ -78,6 +78,11 @@ test("the summary is checked: a number that is not a count is refused, and the r
   const bad = await summarize(a, { ask: async () => ({ text: "About 77 things move to Claude Managed Agents." }), canCall: true });
   assert.equal(bad.model_calls, 2);
   assert.match(a.destinations[0].summary_by, /^rule: the model's summary did not check/);
+  // the options the model is asked with: a budget only, as Inspect asks (the model refused a request that turned its thinking off)
+  let seen = null;
+  const spy = design();
+  await summarize(spy, { ask: async (_p, o) => { seen = o; return { text: "Most of the agent moves to Claude Managed Agents as it is.", answered_by: "m" }; }, canCall: true });
+  assert.deepEqual(Object.keys(seen), ["maxOutputTokens"]);
   const good = design();
   await summarize(good, { ask: async () => ({ text: "Most of the agent moves to Claude Managed Agents as it is, and the rest is close.", answered_by: "m1", tokens_in: 5, tokens_out: 7 }), canCall: true });
   assert.equal(good.destinations[0].summary_by, "model: m1");

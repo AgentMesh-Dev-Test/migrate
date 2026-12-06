@@ -97,7 +97,7 @@ export async function summarize(assessment, { ask, canCall = true }) {
     const fallback = (why) => { d.summary = ruleSummary(d, assessment.composition); d.summary_by = `rule: ${why}`; };
     if (!canCall || !ask) { fallback("no model is set up for this job"); continue; }
     try {
-      const out = await ask(promptFor(d, assessment.composition), { maxOutputTokens: 600, effort: "off" });
+      const out = await ask(promptFor(d, assessment.composition), { maxOutputTokens: 600 });
       usage.model_calls += 1;
       usage.tokens_in += out.tokens_in ?? 0;
       usage.tokens_out += out.tokens_out ?? 0;

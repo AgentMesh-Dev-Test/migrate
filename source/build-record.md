@@ -18,3 +18,7 @@ The adapter's input door refused the first proof message ("it needs composition 
 ## 0.1.2 (2026-12-05)
 
 The first proof of 0.1.1 on dev answered "the composition could not be fetched from raw.githubusercontent.com" with no reason, from the migrate-worker job (Cloud Run, us-south1) although the fleet host and a laptop fetch the same address. A failed fetch now says its name, its code and its cause, so the next answer says why. Nothing else changed.
+
+## 0.1.3 (2026-12-05)
+
+The 0.1.2 proof on dev read the map and wrote the assessment, but its summaries were the rule-written ones: the model (claude-sonnet-5-5 through the host's bridge) answered 400 to the request, which asked for no thinking (`effort: "off"`), and `summary_by` said so. Migrate now asks as Inspect does, with an output budget only. This was not run on dev again: the proof's two runs were used (the first could not fetch the composition, the second is the one above).
